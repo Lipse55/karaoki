@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karaoki</title><script>window.KV="1218191815";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
+<title>Karaoki</title><script>window.KV="1218193337";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
 <meta name="claude:search" content="Juego de karaoke para fiestas y reuniones familiares, en negro y dorado, con Oki, una mascota que conduce con humor sarcástico. Empieza con El que pierde, canta: trivia familiar argentina y verdad o reto, con la mascota hablando en voz alta. Después hay turnos al azar, cartas de reto y dúo, pistas con letra, votos y ranking final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -129,6 +129,7 @@ body.cantando .top .tag{display:none}body.cantando .logo{font-size:clamp(34px,6v
 .sala{display:grid;gap:14px;justify-items:center;width:100%}.salad{display:grid;gap:14px;justify-items:center;width:100%}.fijo{width:100%;display:grid;justify-items:center}
 @media(min-width:760px){.sala{grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}.ice .okqr .mas{height:96px}.ice h2{font-size:clamp(38px,6vw,60px)}}
 @media(max-width:759px){.ice .sala .fijo{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,#09090b 25%);z-index:3}.sala h2{display:none}}
+#okNota{position:absolute;top:12px;right:14px;z-index:3;font:400 46px/1 var(--disp);color:#a7a2ad}#okNota.si{color:#4fe08f}#okNota.casi{color:var(--gold)}#okNota.no{color:#ff6ba6}
 </style>
 <section class="ice band hide" id="ice"><div class="wrap" id="iceIn"></div></section>
 
@@ -863,7 +864,7 @@ function micTick(){
   mic.tot++;
   let tn=0;if(f>0){mic.voiced++;const c=1200*Math.log2(f/440),d=Math.abs(c-Math.round(c/100)*100);if(d<28){mic.tuned++;tn=1}}
   $('#micLbl').textContent='Mic: '+micScore()+' pts';
-  liveOki(f>0,tn);
+  if(!QR.okiOk)liveOki(f>0,tn);
 }
 /* Oki reacciona en vivo mientras cantás */
 const LV={n:0,v:0,t:0};
@@ -1061,7 +1062,7 @@ const vTri=i=>[TRI[i][0],...opciones(i).map((o,k)=>lee(k,o))];
 /* ---------- QR: los celulares se unen, contestan y votan ---------- */
 /* Los mensajes viajan cifrados por dos servidores públicos de MQTT; la clave va solo en el QR. */
 const QR={on:false,msg:'📱 El QR para jugar desde el celu funciona en la página web de Karaoki.',c:[],sala:null,key:null,celus:{},vistos:new Set()};
-const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html?v=1218191815#'+QR.sala.id+'.'+QR.sala.k;
+const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html?v=1218193337#'+QR.sala.id+'.'+QR.sala.k;
 const qrSvg=()=>{const q=qrcode(0,'M');q.addData(qrUrl());q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})};
 const qrVivo=n=>Object.values(QR.celus).some(c=>c.n===n&&Date.now()-c.t<40000);
 const qrCelus=()=>S.players.filter(p=>p.name&&qrVivo(p.name));
@@ -1111,7 +1112,8 @@ function qrMsg(m){
   if(e.oki===id){
     if(m.t==='okisi'){QR.okiOk=true;okiDonde(c);return}
     if(m.t==='okino'&&e.f==='canta'){QR.okiNo.push(id);okiElige();return}
-    if(m.t==='okim'&&e.f==='canta'){const g={escuchando:'listen',aburrido:'bored',bailando:'dance',cantando:'sing',critico:'critic',festejo:'jump',oidos:'ears'}[m.x];if(g){clearTimeout(okT);okih(g);clearTimeout(okT)}return}
+    if(m.t==='okim'&&e.f==='canta'){okiGesto(m.x);return}
+    if(m.t==='rtc'){okiDirecto(id,String(m.s||''));return}
     if(m.t==='okiv'&&e.f==='voto'){const v=Math.round(+m.x);if(v>=1&&v<=10&&!VS.oki){VS.oki=v;VS.okSaid=1;okih(v>=10?'cry':v>=8?'jump':v>=6?'dance':v>=4?'critic':'ears',FR.okv[Math.max(0,v-2)]);paintVotes();say(FR.okv[Math.max(0,v-2)])}return}
   }
   if(e.f==='canta'&&m.t==='fin'&&singers.some(p=>p.name===yo)){finCancion();return}
@@ -1126,6 +1128,15 @@ function qrMsg(m){
   if(e.f==='vr'&&m.t==='vr')iceVR(m.x==='v'?'v':'r');
   if(e.f==='loser'&&m.t==='s'){if(m.x===9){iceSongs();ice('loser')}else if(ICE.songs[m.x])iceSing(ICE.songs[m.x])}
 }
+const OKG={escuchando:'listen',aburrido:'bored',bailando:'dance',cantando:'sing',critico:'critic',festejo:'jump',oidos:'ears'};let okGes='';
+function okiGesto(x){const g=OKG[x];if(!g||x===okGes)return;okGes=x;clearTimeout(okT);okih(g);clearTimeout(okT)}
+/* canal directo: la nota, el volumen y el gesto llegan casi al instante */
+let okPc=null;
+async function okiDirecto(id,sdp){try{if(okPc)okPc.close();const p=okPc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  p.ondatachannel=e=>{e.channel.onmessage=v=>{if(QR.oki!==id||!document.body.classList.contains('canta'))return;let d;try{d=JSON.parse(v.data)}catch(x){return}QR.dir=(QR.dir||0)+1;okiGesto(d.m);const im=$('#okImg'),q=Math.max(0,Math.min(1,+d.v||0));if(im)im.style.scale=(1+q*.05).toFixed(3)+' '+(1+q*.13).toFixed(3);okiNota(String(d.n||'').slice(0,4),['si','casi','no'].includes(d.p)?d.p:'')}};
+  await p.setRemoteDescription({type:'offer',sdp});await p.setLocalDescription(await p.createAnswer());await Promise.race([new Promise(r=>{p.onicegatheringstatechange=()=>p.iceGatheringState==='complete'&&r()}),new Promise(r=>setTimeout(r,1200))]);
+  qrSend({rtc:id,sdp:p.localDescription.sdp})}catch(e){}}
+function okiNota(n,p){let b=$('#okNota');if(!b){b=document.createElement('div');b.id='okNota';$('#okih').appendChild(b)}b.className=p;b.textContent=n&&n!=='♪'?n:''}
 /* en qué celu aparece Oki: el que le prestaron, el que lo pidió, o uno al azar */
 QR.oki='';QR.okiOk=false;QR.okiNo=[];let okiT=0;
 function okiElige(){
@@ -1137,8 +1148,8 @@ function okiElige(){
 }
 const okiDonde=c=>{okih('jump',c.oki?'¡Te estoy escuchando!':`Me fui al celu de ${c.n}. ¡Te escucho!`)};
 /* arranca la canción: con celus, primero se canta y después se vota */
-function qrCanta(){VS.oki=0;const hay=QR.on&&Object.values(QR.celus).some(c=>Date.now()-c.t<3e5);document.body.classList.toggle('canta',!!hay);QR.okiNo=[];QR.oki='';if(hay)setTimeout(okiElige,50)}
-function finCancion(){if(!document.body.classList.contains('canta'))return;document.body.classList.remove('canta');clearTimeout(okiT);snd('fan');audio.pause();const y=document.querySelector('#ytv iframe');if(y)try{y.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}okih('jump','¡A votar!');qrPush()}
+function qrCanta(){VS.oki=0;okGes='';const hay=QR.on&&Object.values(QR.celus).some(c=>Date.now()-c.t<3e5);document.body.classList.toggle('canta',!!hay);QR.okiNo=[];QR.oki='';if(hay)setTimeout(okiElige,50)}
+function finCancion(){if(!document.body.classList.contains('canta'))return;okiNota('','');okGes='';{const im=$('#okImg');if(im)im.style.scale=''}document.body.classList.remove('canta');clearTimeout(okiT);snd('fan');audio.pause();const y=document.querySelector('#ytv iframe');if(y)try{y.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}okih('jump','¡A votar!');qrPush()}
 audio.addEventListener('ended',finCancion);
 addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;try{const d=JSON.parse(e.data);if((d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0))finCancion();
   /* si ese video no se deja ver acá, pasa solo al siguiente */
@@ -1293,6 +1304,6 @@ show('ice');ice('dormido');
 qrInit();
 }
 </script>
-<script src="voz1.js?v=1218191815" async></script><script src="voz2.js?v=1218191815" async></script>
+<script src="voz1.js?v=1218193337" async></script><script src="voz2.js?v=1218193337" async></script>
 </body>
 </html>

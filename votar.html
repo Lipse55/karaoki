@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karaoki en tu celu</title><script>window.KV="1218191815";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karaoki en tu celu</title><script>window.KV="1218193337";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#09090b">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -15,14 +15,15 @@ input{width:100%;min-height:68px;border-radius:18px;border:3px solid var(--gold)
 .n{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}.n button{font-size:30px;padding:0;min-height:76px}
 .r{width:100%;display:grid;gap:6px}.r div{display:flex;justify-content:space-between;gap:10px;background:#1d1b21;border-radius:12px;padding:10px 16px}.r .yo{background:var(--gold);color:#16130c;font-weight:800}.s{color:#a7a2ad;font-size:17px}.k{background:none;color:#a7a2ad;font-weight:500;font-size:16px;min-height:44px;text-decoration:underline}
 .oki{position:fixed;inset:0;overflow:hidden;background:radial-gradient(70% 55% at 50% 55%,var(--c,#2b2550),#09090b);transition:--c .4s;display:grid;place-items:center;align-content:center;gap:10px}
-.oki img{height:min(62vh,125vw);max-width:94vw;object-fit:contain;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5))}
+.oki img{height:min(56vh,118vw);max-width:94vw;object-fit:contain;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5))}
 .oki p{position:absolute;left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;font:400 clamp(28px,8vw,44px)/1.15 var(--d)}
 .oki .on{position:absolute;top:50%;left:50%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;border:4px solid var(--gold);opacity:calc(var(--v,0)*.7);transform:scale(calc(1 + var(--v,0)*.7))}.oki .b{border-color:var(--pink);opacity:calc(var(--v,0)*.4);transform:scale(calc(1.2 + var(--v,0)*1.1))}
+.sen{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;z-index:3;display:grid;justify-items:center;gap:6px;--s:#8d8796}.sen[hidden]{display:none}.sen b{font:400 clamp(54px,17vw,84px)/1 var(--d);color:var(--s);transition:color .08s}.sen i{position:relative;width:min(70vw,320px);height:14px;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#e8c15a 34%,#2fbf71 42%,#2fbf71 58%,#e8c15a 66%,#ff3d8b)}.sen u{position:absolute;top:-6px;left:50%;width:8px;height:26px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 0 0 2px #09090b;transition:left .09s linear}.sen em{font-style:normal;font-weight:800;font-size:22px;color:var(--s)}.sen.si{--s:#4fe08f}.sen.casi{--s:#e8c15a}.sen.no{--s:#ff6ba6}.oki img{margin-top:70px}
 .nt{position:absolute;bottom:30%;z-index:2;color:var(--gold);animation:nt 1.8s ease-out forwards;pointer-events:none}@keyframes nt{from{opacity:0;transform:translateY(20px) rotate(-12deg)}20%{opacity:1}to{opacity:0;transform:translateY(-46vh) rotate(18deg)}}
 .globo{position:absolute!important;bottom:auto!important;top:max(24px,env(safe-area-inset-top));background:var(--paper);color:#16130c;border-radius:24px;padding:14px;animation:gl .4s cubic-bezier(.2,1.6,.4,1)}@keyframes gl{from{transform:scale(.3)}}.sale img{animation:sale .9s .1s ease-in forwards}@keyframes sale{to{transform:translateY(120vh) rotate(20deg)}}
 @media(prefers-reduced-motion:reduce){.nt{display:none}}
 </style></head><body><main id="m"><div class="l">KARA<b>OKI</b></div><h1>Entrando…</h1></main>
-<script src="mqtt.min.js"></script><script src="oki.js?v=1218191815"></script>
+<script src="mqtt.min.js"></script><script src="oki.js?v=1218193337"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -42,8 +43,11 @@ const oki=()=>E&&E.oki===id;
 /* Oki entra al celu: pide el micrófono, escucha y avisa sus gestos a la pantalla grande */
 async function entraOki(){const k=E.k,q=E.quien;if(enCasa===k)return;const ok=await OKI.micro();if(!ok){ls.s('kMic','');visto='';enCasa=null;aviso='No pude usar el micrófono. Tocá el botón y elegí Permitir.';return dibuja()}
   if(E.k!==k||E.f!=='canta'){if(!casa)OKI.soltar();return}
-  ls.s('kMic','1');aviso='';enCasa=k;visto='oki';manda({t:'okisi',k});OKI.montar($('#m'),`👂 Escuchando a ${esc(q)}`);OKI.escuchar(m=>manda({t:'okim',k,x:m}))}
-function votaOki(){const v=OKI.voto(),k=E.k;enCasa=null;saliendo=1;OKI.gesto(v);const p=document.createElement('p');p.className='globo';p.textContent='Mi voto: '+v;const d=$('.oki');d.appendChild(p);OKI.texto.textContent='';manda({t:'okiv',k,x:v});setTimeout(()=>manda({t:'okiv',k,x:v}),1500);
+  ls.s('kMic','1');aviso='';enCasa=k;visto='oki';manda({t:'okisi',k});OKI.montar($('#m'),`👂 Escuchando a ${esc(q)}`);directo(k);OKI.escuchar(m=>{if(!(dc&&dc.readyState==='open'))manda({t:'okim',k,x:m})},v=>{if(dc&&dc.readyState==='open'&&dc.bufferedAmount<2000)dc.send(JSON.stringify(v))})}
+/* conexión directa celu → compu (sin pasar por internet si están en el mismo wifi) */
+let pc=null,dc=null;
+async function directo(k){try{if(pc)pc.close();pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});dc=pc.createDataChannel('oki',{ordered:false,maxRetransmits:0});await pc.setLocalDescription(await pc.createOffer());await Promise.race([new Promise(r=>{pc.onicegatheringstatechange=()=>pc.iceGatheringState==='complete'&&r()}),new Promise(r=>setTimeout(r,1200))]);manda({t:'rtc',k,s:pc.localDescription.sdp})}catch(e){pc=dc=null}}
+function votaOki(){const v=OKI.voto(),k=E.k;setTimeout(()=>{if(pc){pc.close();pc=dc=null}},500);enCasa=null;saliendo=1;OKI.gesto(v);const p=document.createElement('p');p.className='globo';p.textContent='Mi voto: '+v;const d=$('.oki');d.appendChild(p);OKI.texto.textContent='';manda({t:'okiv',k,x:v});setTimeout(()=>manda({t:'okiv',k,x:v}),1500);
   setTimeout(()=>{if(!casa)d.classList.add('sale')},3200);setTimeout(()=>{saliendo=0;visto='';if(!casa){OKI.soltar();OKI.desmontar()}dibuja()},4200)}
 function dibuja(){
   if(saliendo)return;
@@ -85,7 +89,7 @@ function dibuja(){
   if(!sala||!clave){pinta('<h1>Escaneá el QR de la pantalla grande</h1>');return}
   try{key=await crypto.subtle.importKey('raw',unb(clave),'AES-GCM',false,['encrypt','decrypt'])}catch(e){pinta('<h1>Este QR no anda. Escanealo de nuevo.</h1>');return}
   C=(window.KARAOKI_WS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']).map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:10000,keepalive:30});c.on('connect',()=>{c.subscribe('karaoki/'+sala+'/h',()=>manda({t:'hola'}))});c.on('error',()=>{});
-    c.on('message',async(t,x)=>{try{const d=unb(x.toString()),e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))));ult=Date.now();if(E&&e.s<E.s)return;if(!E||E.k!==e.k)mio={};if(Date.now()-hola>4000){hola=Date.now();manda({t:'hola'})}if(E&&pide&&dentro()&&!(e.quieren||[]).includes(id)&&e.c[id])manda({t:'okiq',x:1});E=e;if(dentro())pidio=0;if(pend&&pend.k!==e.k)pend=null;dibuja()}catch(e){}});return c});
+    c.on('message',async(t,x)=>{try{const d=unb(x.toString()),e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))));ult=Date.now();if(e.rtc){if(e.rtc===id&&pc&&pc.signalingState==='have-local-offer')pc.setRemoteDescription({type:'answer',sdp:e.sdp}).catch(()=>{});return}if(E&&e.s<E.s)return;if(!E||E.k!==e.k)mio={};if(Date.now()-hola>4000){hola=Date.now();manda({t:'hola'})}if(E&&pide&&dentro()&&!(e.quieren||[]).includes(id)&&e.c[id])manda({t:'okiq',x:1});E=e;if(dentro())pidio=0;if(pend&&pend.k!==e.k)pend=null;dibuja()}catch(e){}});return c});
   setInterval(()=>{manda({t:'hola'});if(yo&&!casa&&E&&!dentro()&&!elige&&Date.now()-pidio<7000)manda({t:'soy',n:yo});dibuja()},5000);
   setInterval(()=>{if(pend&&E&&pend.k===E.k&&!(E.ya||[]).includes(dentro()))manda(pend)},2000);
   const w=()=>{if(document.visibilityState==='visible'){if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});manda({t:'hola'})}};document.addEventListener('visibilitychange',w);document.addEventListener('click',w,{once:true});dibuja();
