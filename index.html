@@ -340,7 +340,7 @@ const CAT=[
 ['Lloran las rosas','Cristian Castro','romantico balada','',[]],
 ['Vivir así es morir de amor','Camilo Sesto','romantico balada 80s','',[Y('39sJPYDI1cQ'),Y('mWXnbE_uZTk')]],
 ['Perdóname','Camilo Sesto','romantico balada','',[]],
-['La mitad','Camilo y Christian Nodal','romantico pop','',[Y('oprPyqkkQF8'),Y('OFnYPdvDmmI')]],
+['La mitad','Camilo y Christian Nodal','romantico pop','',[Y('oprPyqkkQF8')]],
 ['Rayando el sol','Maná','romantico rock','',[Y('ngNTFq2vdYY'),Y('QJaQd525CNM')]],
 ['En el muelle de San Blas','Maná','romantico rock','',[]],
 ['Clavado en un bar','Maná','rock fiesta','',[]],
@@ -356,7 +356,7 @@ const CAT=[
 ['Miénteme','Tini y María Becerra','pop viral','',[]],
 ['Cupido','Tini','pop viral','',[]],
 ['Disciplina','Lali','pop viral','',[]],
-['Tusa','Karol G y Nicki Minaj','pop urbano viral','',[Y('--mHajGPFCY'),Y('t3Vks_dpI-w')]],
+['Tusa','Karol G y Nicki Minaj','pop urbano viral','',[Y('t3Vks_dpI-w')]],
 ['Provenza','Karol G','pop urbano viral','',[]],
 ['Si antes te hubiera conocido','Karol G','pop urbano viral','',[]],
 ['Toda (Remix)','Cazzu','urbano trap','',[]],
@@ -1130,7 +1130,9 @@ const okiDonde=c=>{okih('jump',c.oki?'¡Te estoy escuchando!':`Me fui al celu de
 function qrCanta(){VS.oki=0;const hay=QR.on&&Object.values(QR.celus).some(c=>Date.now()-c.t<20000);document.body.classList.toggle('canta',!!hay);QR.okiNo=[];QR.oki='';if(hay)setTimeout(okiElige,50)}
 function finCancion(){if(!document.body.classList.contains('canta'))return;document.body.classList.remove('canta');clearTimeout(okiT);snd('fan');audio.pause();const y=document.querySelector('#ytv iframe');if(y)try{y.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}okih('jump','¡A votar!');qrPush()}
 audio.addEventListener('ended',finCancion);
-addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;try{const d=JSON.parse(e.data);if((d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0))finCancion()}catch(x){}});
+addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;try{const d=JSON.parse(e.data);if((d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0))finCancion();
+  /* si ese video no se deja ver acá, pasa solo al siguiente */
+  if(d.event==='onError'&&ytP&&e.source===(document.querySelector('#ytv iframe')||{}).contentWindow){if(isVid(ytP.list[ytI+1])){ytI++;paintYt()}else $('#ytv').innerHTML=`<div class="nope"><div><div class="q2">Este video solo se ve en YouTube</div><a class="btn gold" style="font-size:22px" target="_blank" rel="noopener" href="${esc(ytP.list[ytI])}">▶ Abrir la pista</a></div></div>`}}catch(x){}});
 async function qrInit(){
   const B=window.KARAOKI_WS||(location.protocol==='https:'&&!window.claude?['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']:null);if(!B)return;
   const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
