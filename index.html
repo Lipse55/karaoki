@@ -1059,7 +1059,7 @@ const vTri=i=>[TRI[i][0],...opciones(i).map((o,k)=>lee(k,o))];
 const QR={on:false,msg:'📱 El QR para jugar desde el celu funciona en la página web de Karaoki.',c:[],sala:null,key:null,celus:{},vistos:new Set()};
 const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html#'+QR.sala.id+'.'+QR.sala.k;
 const qrSvg=()=>{const q=qrcode(0,'M');q.addData(qrUrl());q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})};
-const qrVivo=n=>Object.values(QR.celus).some(c=>c.n===n&&Date.now()-c.t<20000);
+const qrVivo=n=>Object.values(QR.celus).some(c=>c.n===n&&Date.now()-c.t<40000);
 const qrCelus=()=>S.players.filter(p=>p.name&&qrVivo(p.name));
 const qrJueces=()=>{const c=turno();return qrCelus().filter(p=>p!==c)};
 const qrVotan=()=>{const j=qrJueces();if(!QR.on||!j.length)return '';return `<p class="vcel">📱 Voten en el celu: ${j.filter(p=>p.name in(ICE.q.votos||{})).length} de ${j.length}</p>`};
@@ -1090,7 +1090,7 @@ function qrMsg(m){
   if(m.t==='soy'){
     const n=String(m.n||'').replace(/\s+/g,' ').trim().slice(0,18);if(!n)return;if(QR.fuera.has(norm(n))){if(!m.x)return;QR.fuera.delete(norm(n))}
     let p=S.players.find(x=>norm(x.name)===norm(n));
-    if(Object.entries(QR.celus).some(([i,x])=>i!==id&&p&&x.n===p.name&&now-x.t<20000)){qrPush();return}
+    if(Object.entries(QR.celus).some(([i,x])=>i!==id&&p&&x.n===p.name&&now-x.t<40000)){qrPush();return}
     if(!p){if(S.players.length>=40)return;p={id:now+Math.floor(Math.random()*1000),name:n,gustos:'',sabe:'',score:0,comodin:0};S.players.push(p);if(ICE.ord.length)ICE.ord.push(p);save()}
     const nuevo=!c||c.n!==p.name;QR.celus[id]={n:p.name,t:now};
     if(nuevo){snd('tic');if(ICE.v==='names'&&!$('#ice').classList.contains('hide')){const f=document.activeElement===$('#iceN');ice('names');if(f)$('#iceN').focus();say(vNom(p.name))}else qrPush()}
@@ -1098,7 +1098,7 @@ function qrMsg(m){
   if(m.t==='oki'){if(m.x){const nu=!c||!c.oki;QR.celus[id]={n:'',oki:1,t:now};if(nu){snd('fan');if(ICE.v==='names'&&!$('#ice').classList.contains('hide'))ice('names')}}else delete QR.celus[id];qrPush();return}
   if(!c){qrPush();return}
   c.t=now;if(!c.oki&&!S.players.some(p=>p.name===c.n)){delete QR.celus[id];qrPush();return}
-  if(m.t==='hola'){qrPush();return}
+  if(m.t==='hola'){if(!QR.oki&&document.body.classList.contains('canta')&&!QR.okiNo.includes(id))okiElige();else qrPush();return}
   if(m.t==='okiq'){c.q=m.x?1:0;qrPush();return}
   const e=qrEstado(),yo=c.n;if(m.k!==e.k){qrPush();return}
   if(e.oki===id){
@@ -1121,13 +1121,13 @@ function qrMsg(m){
 /* en qué celu aparece Oki: el que le prestaron, el que lo pidió, o uno al azar */
 QR.oki='';QR.okiOk=false;QR.okiNo=[];let okiT=0;
 function okiElige(){
-  clearTimeout(okiT);QR.okiOk=false;const L=Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<20000&&!QR.okiNo.includes(i)&&(c.oki||VS.voters.some(p=>p.name===c.n)&&!singers.some(p=>p.name===c.n))),g=f=>L.filter(f);
+  clearTimeout(okiT);QR.okiOk=false;const L=Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!QR.okiNo.includes(i)&&(c.oki||VS.voters.some(p=>p.name===c.n)&&!singers.some(p=>p.name===c.n))),g=f=>L.filter(f);
   const l=[g(([,c])=>c.oki),g(([,c])=>c.q),L].find(x=>x.length);QR.oki=l?rnd(l)[0]:'';qrPush();
   if(QR.oki)okiT=setTimeout(()=>{if(!QR.okiOk&&document.body.classList.contains('canta')){QR.okiNo.push(QR.oki);okiElige()}},20000);
 }
 const okiDonde=c=>{okih('jump',c.oki?'¡Te estoy escuchando!':`Me fui al celu de ${c.n}. ¡Te escucho!`)};
 /* arranca la canción: con celus, primero se canta y después se vota */
-function qrCanta(){VS.oki=0;const hay=QR.on&&Object.values(QR.celus).some(c=>Date.now()-c.t<20000);document.body.classList.toggle('canta',!!hay);QR.okiNo=[];QR.oki='';if(hay)setTimeout(okiElige,50)}
+function qrCanta(){VS.oki=0;const hay=QR.on&&Object.values(QR.celus).some(c=>Date.now()-c.t<3e5);document.body.classList.toggle('canta',!!hay);QR.okiNo=[];QR.oki='';if(hay)setTimeout(okiElige,50)}
 function finCancion(){if(!document.body.classList.contains('canta'))return;document.body.classList.remove('canta');clearTimeout(okiT);snd('fan');audio.pause();const y=document.querySelector('#ytv iframe');if(y)try{y.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}okih('jump','¡A votar!');qrPush()}
 audio.addEventListener('ended',finCancion);
 addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;try{const d=JSON.parse(e.data);if((d.event==='onStateChange'&&d.info===0)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===0))finCancion();

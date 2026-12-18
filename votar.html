@@ -37,7 +37,7 @@ const dale=(t,x)=>{pend={t,x,k:E.k};mio[E.k]=1;manda(pend);if(navigator.vibrate)
 const dentro=()=>E&&E.c[id];
 const rank=()=>`<div class="r">${E.rank.slice(0,10).map(([n,p],i)=>`<div class="${n===dentro()?'yo':''}"><span>${i+1}. ${esc(n)}</span><span>${p} pts</span></div>`).join('')}</div>`;
 const espera=(t,s)=>pinta(`<img src="oki-escuchando.webp" alt="Oki"><h1>${t}</h1><p class="s">${s}</p>${rank()}${E.f==='espera'?`<button id="pide" style="${pide?'background:var(--gold)':''}">${pide?'🐰 Oki viene a tu celu ✓':'🐰 Quiero a Oki en mi celu'}</button>`:''}<button class="k" id="no">No soy ${esc(dentro())}</button>`,JSON.stringify([t,s,E.rank,E.f,pide]))&&($('#pide')&&($('#pide').onclick=()=>{pide=!pide;ls.s('kQ',pide?'1':'');manda({t:'okiq',x:pide?1:0});visto='';dibuja()}),$('#no').onclick=()=>{yo='';ls.s('kYo','');elige=true;visto='';dibuja()});
-let elige=false,casa=ls.g('kOki')==='1',enCasa=null,pide=ls.g('kQ')==='1',charla=0,saliendo=0;
+let hola=0,elige=false,casa=ls.g('kOki')==='1',enCasa=null,pide=ls.g('kQ')==='1',charla=0,saliendo=0;
 const oki=()=>E&&E.oki===id;
 /* Oki entra al celu: pide el micrófono, escucha y avisa sus gestos a la pantalla grande */
 async function entraOki(){const k=E.k,q=E.quien;if(enCasa===k)return;const ok=await OKI.micro();if(!ok){ls.s('kMic','');visto='';enCasa=null;aviso='No pude usar el micrófono. Tocá el botón y elegí Permitir.';return dibuja()}
@@ -85,7 +85,7 @@ function dibuja(){
   if(!sala||!clave){pinta('<h1>Escaneá el QR de la pantalla grande</h1>');return}
   try{key=await crypto.subtle.importKey('raw',unb(clave),'AES-GCM',false,['encrypt','decrypt'])}catch(e){pinta('<h1>Este QR no anda. Escanealo de nuevo.</h1>');return}
   C=(window.KARAOKI_WS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']).map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:10000,keepalive:30});c.on('connect',()=>{c.subscribe('karaoki/'+sala+'/h',()=>manda({t:'hola'}))});c.on('error',()=>{});
-    c.on('message',async(t,x)=>{try{const d=unb(x.toString()),e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))));ult=Date.now();if(E&&e.s<E.s)return;if(!E||E.k!==e.k)mio={};if(E&&pide&&dentro()&&!(e.quieren||[]).includes(id)&&e.c[id])manda({t:'okiq',x:1});E=e;if(dentro())pidio=0;if(pend&&pend.k!==e.k)pend=null;dibuja()}catch(e){}});return c});
+    c.on('message',async(t,x)=>{try{const d=unb(x.toString()),e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))));ult=Date.now();if(E&&e.s<E.s)return;if(!E||E.k!==e.k)mio={};if(Date.now()-hola>4000){hola=Date.now();manda({t:'hola'})}if(E&&pide&&dentro()&&!(e.quieren||[]).includes(id)&&e.c[id])manda({t:'okiq',x:1});E=e;if(dentro())pidio=0;if(pend&&pend.k!==e.k)pend=null;dibuja()}catch(e){}});return c});
   setInterval(()=>{manda({t:'hola'});if(yo&&!casa&&E&&!dentro()&&!elige&&Date.now()-pidio<7000)manda({t:'soy',n:yo});dibuja()},5000);
   setInterval(()=>{if(pend&&E&&pend.k===E.k&&!(E.ya||[]).includes(dentro()))manda(pend)},2000);
   const w=()=>{if(document.visibilityState==='visible'){if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});manda({t:'hola'})}};document.addEventListener('visibilitychange',w);document.addEventListener('click',w,{once:true});dibuja();
