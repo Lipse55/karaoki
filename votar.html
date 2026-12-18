@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karaoki en tu celu</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#09090b">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e8c15a;--pink:#ff3d8b;--paper:#f4efe6;--ink:#f6f1e7;--d:Anton,Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#09090b;color:var(--ink);font:500 20px/1.4 "DM Sans",system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:18px 16px 32px;display:grid;gap:16px;justify-items:center;text-align:center}
+.l{font:400 32px/1 var(--d)}.l b{font-weight:400;color:var(--gold)}h1{font:400 clamp(34px,10vw,48px)/1.12 var(--d);margin:0;overflow-wrap:anywhere}p{margin:0}
+img{height:150px}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:18px;color:#16130c;background:var(--paper);font-weight:800;min-height:64px;padding:10px 18px}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+input{width:100%;min-height:68px;border-radius:18px;border:3px solid var(--gold);background:#15131a;color:var(--ink);font-size:26px;text-align:center}
+.big{width:100%;font:400 34px/1.1 var(--d);min-height:88px;background:var(--pink);color:#fff}.f{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.o{display:grid;gap:12px;width:100%}.o button{font-size:24px;min-height:80px;text-align:left}.o small{display:block;font-weight:500;font-size:17px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.dos button{min-height:190px;font:400 32px/1.15 var(--d);background:var(--gold)}.dos button+button{background:var(--pink);color:#fff}.dos i{display:block;font-style:normal;font-size:64px;line-height:1.2}
+.n{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}.n button{font-size:30px;padding:0;min-height:76px}
+.r{width:100%;display:grid;gap:6px}.r div{display:flex;justify-content:space-between;gap:10px;background:#1d1b21;border-radius:12px;padding:10px 16px}.r .yo{background:var(--gold);color:#16130c;font-weight:800}.s{color:#a7a2ad;font-size:17px}.k{background:none;color:#a7a2ad;font-weight:500;font-size:16px;min-height:44px;text-decoration:underline}
+.oki{position:fixed;inset:0;overflow:hidden;background:radial-gradient(70% 55% at 50% 55%,var(--c,#2b2550),#09090b);transition:--c .4s;display:grid;place-items:center;align-content:center;gap:10px}
+.oki img{height:min(62vh,125vw);max-width:94vw;object-fit:contain;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5))}
+.oki p{position:absolute;left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;font:400 clamp(28px,8vw,44px)/1.15 var(--d)}
+.oki .on{position:absolute;top:50%;left:50%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;border:4px solid var(--gold);opacity:calc(var(--v,0)*.7);transform:scale(calc(1 + var(--v,0)*.7))}.oki .b{border-color:var(--pink);opacity:calc(var(--v,0)*.4);transform:scale(calc(1.2 + var(--v,0)*1.1))}
+.nt{position:absolute;bottom:30%;z-index:2;color:var(--gold);animation:nt 1.8s ease-out forwards;pointer-events:none}@keyframes nt{from{opacity:0;transform:translateY(20px) rotate(-12deg)}20%{opacity:1}to{opacity:0;transform:translateY(-46vh) rotate(18deg)}}
+.globo{position:absolute!important;bottom:auto!important;top:max(24px,env(safe-area-inset-top));background:var(--paper);color:#16130c;border-radius:24px;padding:14px;animation:gl .4s cubic-bezier(.2,1.6,.4,1)}@keyframes gl{from{transform:scale(.3)}}.sale img{animation:sale .9s .1s ease-in forwards}@keyframes sale{to{transform:translateY(120vh) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.nt{display:none}}
+</style></head><body><main id="m"><div class="l">KARA<b>OKI</b></div><h1>Entrando…</h1></main>
+<script src="mqtt.min.js"></script><script src="oki.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const [sala,clave]=location.hash.slice(1).split('.'),ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rid=()=>b64(crypto.getRandomValues(new Uint8Array(9)));
+let id=ls.g('kId')||rid(),yo=ls.g('kYo')||'',E=null,ult=0,visto='',mio={},pend=null,key,C=[],aviso='',pidio=0;ls.s('kId',id);
+const pinta=(h,k)=>{if(k&&k===visto)return false;visto=k||'';$('#m').innerHTML='<div class="l">KARA<b>OKI</b></div>'+h;return true};
+async function manda(o){o={...o,id,m:rid()};const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))),m=new Uint8Array(12+c.length);m.set(iv);m.set(c,12);const x=b64(m);C.forEach(k=>k.connected&&k.publish('karaoki/'+sala+'/p',x))}
+const soy=(n,x)=>{yo=n;ls.s('kYo',n);pidio=Date.now();manda({t:'soy',n,x});visto='';dibuja()};
+/* se reenvía hasta que la pantalla grande avise que llegó */
+const dale=(t,x)=>{pend={t,x,k:E.k};mio[E.k]=1;manda(pend);if(navigator.vibrate)navigator.vibrate(40);visto='';dibuja()};
+const dentro=()=>E&&E.c[id];
+const rank=()=>`<div class="r">${E.rank.slice(0,10).map(([n,p],i)=>`<div class="${n===dentro()?'yo':''}"><span>${i+1}. ${esc(n)}</span><span>${p} pts</span></div>`).join('')}</div>`;
+const espera=(t,s)=>pinta(`<img src="oki-escuchando.webp" alt="Oki"><h1>${t}</h1><p class="s">${s}</p>${rank()}${E.f==='espera'?`<button id="pide" style="${pide?'background:var(--gold)':''}">${pide?'🐰 Oki viene a tu celu ✓':'🐰 Quiero a Oki en mi celu'}</button>`:''}<button class="k" id="no">No soy ${esc(dentro())}</button>`,JSON.stringify([t,s,E.rank,E.f,pide]))&&($('#pide')&&($('#pide').onclick=()=>{pide=!pide;ls.s('kQ',pide?'1':'');manda({t:'okiq',x:pide?1:0});visto='';dibuja()}),$('#no').onclick=()=>{yo='';ls.s('kYo','');elige=true;visto='';dibuja()});
+let elige=false,casa=ls.g('kOki')==='1',enCasa=null,pide=ls.g('kQ')==='1',charla=0,saliendo=0;
+const oki=()=>E&&E.oki===id;
+/* Oki entra al celu: pide el micrófono, escucha y avisa sus gestos a la pantalla grande */
+async function entraOki(){const k=E.k,q=E.quien;if(enCasa===k)return;const ok=await OKI.micro();if(!ok){ls.s('kMic','');visto='';enCasa=null;aviso='No pude usar el micrófono. Tocá el botón y elegí Permitir.';return dibuja()}
+  if(E.k!==k||E.f!=='canta'){if(!casa)OKI.soltar();return}
+  ls.s('kMic','1');aviso='';enCasa=k;visto='oki';manda({t:'okisi',k});OKI.montar($('#m'),`👂 Escuchando a ${esc(q)}`);OKI.escuchar(m=>manda({t:'okim',k,x:m}))}
+function votaOki(){const v=OKI.voto(),k=E.k;enCasa=null;saliendo=1;OKI.gesto(v);const p=document.createElement('p');p.className='globo';p.textContent='Mi voto: '+v;const d=$('.oki');d.appendChild(p);OKI.texto.textContent='';manda({t:'okiv',k,x:v});setTimeout(()=>manda({t:'okiv',k,x:v}),1500);
+  setTimeout(()=>{if(!casa)d.classList.add('sale')},3200);setTimeout(()=>{saliendo=0;visto='';if(!casa){OKI.soltar();OKI.desmontar()}dibuja()},4200)}
+function dibuja(){
+  if(saliendo)return;
+  if(E&&enCasa){if(E.k===enCasa&&E.f==='canta')return;if(E.k===enCasa&&E.f==='voto')return votaOki();enCasa=null;OKI.voto();if(!casa){OKI.soltar();OKI.desmontar()}visto=''}
+  if(!E)return pinta('<h1>Buscando el juego…</h1><p class="s">La pantalla grande tiene que estar abierta en Karaoki.</p>','busca');
+  if(Date.now()-ult>15000)return pinta('<h1>Se cortó la conexión</h1><p class="s">Fijate que Karaoki siga abierto en la pantalla grande. Me conecto solo.</p>','corte');
+  if(casa){
+    if(!(E.okis||[]).includes(id)){if(Date.now()-pidio>2500){pidio=Date.now();manda({t:'oki',x:1})}return pinta('<h1>Oki está entrando…</h1>','okent')}
+    if(!charla)return pinta(`<img src="oki-festejo.webp" alt="Oki" style="height:240px"><h1>¡Este celu es mío!</h1><p>Dejame cerca del que canta, con la pantalla a la vista.</p>${aviso?`<p><b>${esc(aviso)}</b></p>`:''}<button class="big" id="dale">🎤 Despertar a Oki</button><button class="k" id="chau">Este celu ya no es de Oki</button>`,'okcasa'+aviso)&&($('#dale').onclick=async()=>{if(await OKI.micro()){charla=1;aviso='';ls.s('kMic','1')}else aviso='No pude usar el micrófono. Tocá el botón y elegí Permitir.';visto='';dibuja()},$('#chau').onclick=()=>{casa=false;ls.s('kOki','');manda({t:'oki',x:0});visto='';dibuja()});
+    if(E.f==='canta'&&oki())return entraOki();
+    const[t,m]={tri:[`Le toca a ${E.quien}`,'escuchando'],vr:[`${E.quien}, ¿verdad o reto?`,'festejo'],carta:[`Todos miran a ${E.quien}`,'critico'],loser:[`¡Canta ${E.quien}!`,'bailando'],voto:['¡A votar!','festejo'],canta:[`Canta ${E.quien}`,'bailando']}[E.f]||['¿Quién se anima?','escuchando'];
+    if(visto!=='idle'){visto='idle';OKI.montar($('#m'),'')}OKI.texto.textContent=t;OKI.pon(m);return}
+  const me=dentro();
+  if(!me||elige){
+    if(yo&&!elige){if(Date.now()-pidio<7000)return pinta(`<h1>Entrando, ${esc(yo)}…</h1>`,'ent');if(pidio){aviso=`No pude entrar como ${yo}. Puede que ya esté en otro celular. Probá otra vez o poné otro nombre.`;yo='';ls.s('kYo','')}else return soy(yo)}
+    const libres=E.rank.map(r=>r[0]).filter(n=>!Object.entries(E.c).some(([i,x])=>x===n&&i!==id));
+    if($('#nom')&&visto.startsWith('quien')&&visto===('quien'+libres+aviso))return;
+    const v=$('#nom')?$('#nom').value:'';
+    pinta(`<img src="oki-festejo.webp" alt="Oki"><h1>¿Cómo te llamás?</h1>${aviso?`<p><b>${esc(aviso)}</b></p>`:''}<form id="fo" class="o"><input id="nom" maxlength="18" autocomplete="off" placeholder="Tu nombre" aria-label="Tu nombre"><button class="big" style="text-align:center">¡Entrar!</button></form>${libres.length?`<p class="s">¿Ya estás anotado? Tocá tu nombre:</p><div class="f">${libres.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}<button class="k" id="casa" style="font-size:18px">🐰 Prestarle este celu a Oki</button>`,'quien'+libres+aviso);
+    $('#casa').onclick=()=>{casa=true;elige=false;aviso='';pidio=0;ls.s('kOki','1');if(yo){yo='';ls.s('kYo','')}visto='';dibuja()};
+    $('#nom').value=v;const va=n=>{elige=false;aviso='';soy(n,1)};$('#fo').onsubmit=e=>{e.preventDefault();const n=$('#nom').value.trim();if(n)va(n)};document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>va(b.dataset.n));return}
+  const toca=E.quien===me,ya=mio[E.k]||(E.ya||[]).includes(me),on=(s,f)=>document.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+  if(E.f==='tri')return toca&&!ya?pinta(`<p>¡${esc(me)}, te toca!</p><h1>${esc(E.p)}</h1><div class="o">${E.o.map((o,i)=>`<button data-x="${i}">${'ABC'[i]}. ${esc(o)}</button>`).join('')}</div>`,E.k+'t')&&on('[data-x]',b=>dale('r',+b.dataset.x)):espera(toca?'¡Respuesta enviada!':`Contesta ${esc(E.quien)}`,'Mirá la pantalla grande');
+  if(E.f==='vr')return toca&&!ya?pinta(`<p>¡${esc(me)}, te toca!</p><h1>¿Verdad o reto?</h1><div class="dos"><button data-x="v"><i>🤫</i>Verdad</button><button data-x="r"><i>😈</i>Reto</button></div>`,E.k+'v')&&on('[data-x]',b=>dale('vr',b.dataset.x)):espera(toca?'¡Dale!':`Elige ${esc(E.quien)}`,'Mirá la pantalla grande');
+  if(E.f==='carta'){if(toca)return pinta(`<p>¡${esc(me)}, ${E.tipo==='v'?'contestá la verdad':'hacé este reto'}!</p><h1>${esc(E.p)}</h1><p class="s">Los demás están votando.</p>`,E.k+'p');
+    const [t,a,b]={v:[`¿Le creés a ${esc(E.quien)}?`,'Le creo','No le creo'],r:[`¿${esc(E.quien)} cumplió el reto?`,'Cumplió','No cumplió'],j:[`¿Te reíste con ${esc(E.quien)}?`,'Me reí','No me reí']}[E.tipo];
+    return ya?espera('¡Voto enviado!','Esperamos a los demás'):pinta(`<p class="s">${esc(E.p)}</p><h1>${t}</h1><div class="dos"><button data-x="1"><i>👍</i>${a}</button><button data-x="0"><i>👎</i>${b}</button></div><p class="s">Esperá a que termine y votá.</p>`,E.k+'c')&&on('[data-x]',b=>dale('sn',+b.dataset.x))}
+  if(E.f==='loser')return toca?pinta(`<h1>¡${esc(me)}, te toca cantar!</h1><p>Elegí tu canción</p><div class="o">${E.o.map(([t,a],i)=>`<button data-x="${i}">🎵 ${esc(t)}<small>${esc(a)}</small></button>`).join('')}<button data-x="3" style="background:var(--gold)">🎁 Canción sorpresa</button></div><button class="k" data-x="9">🔄 Ver otras tres</button>`,E.k+JSON.stringify(E.o))&&on('[data-x]',b=>{if(+b.dataset.x===9)manda({t:'s',k:E.k,x:9});else dale('s',+b.dataset.x)}):espera(`¡Perdió ${esc(E.quien)}!`,'Está eligiendo su canción');
+  if(E.f==='canta'){
+    if(oki()&&!mio['no'+E.k]){if(ls.g('kMic')==='1'&&!aviso){if(visto==='okauto')return;visto='okauto';return entraOki()}
+      return pinta(`<p style="font-size:26px"><b>¡Toc, toc!</b></p><img src="oki-escuchando.webp" alt="Oki" style="height:230px"><h1>Soy Oki. ¿Me prestás tu celu?</h1><p>Quiero escuchar a ${esc(E.quien)}. Dejame cerca del que canta.</p>${aviso?`<p><b>${esc(aviso)}</b></p>`:''}<button class="big" id="si">🎤 ¡Pasá, Oki!</button><button class="k" id="nn">Ahora no</button>`,E.k+'toc'+aviso)&&($('#si').onclick=()=>{aviso='';entraOki()},$('#nn').onclick=()=>{mio['no'+E.k]=1;aviso='';manda({t:'okino',k:E.k});visto='';dibuja()})}
+    if(!E.pueden.includes(me))return pinta(`<img src="oki-cantando.webp" alt="Oki"><h1>¡A cantar, ${esc(me)}!</h1><p style="font-size:26px"><b>${esc(E.tema)}</b></p><button class="big" id="ter">🏁 ¡Terminé!</button>`,E.k+'yo')&&($('#ter').onclick=()=>manda({t:'fin',k:E.k}));
+    return espera(`Canta ${esc(E.quien)}`,'Cuando termine, votás acá')}
+  if(E.f==='voto'){if(!E.pueden.includes(me))return pinta(`<img src="oki-festejo.webp" alt="Oki"><h1>¡Bien, ${esc(me)}!</h1><p style="font-size:26px"><b>Te están votando…</b></p>`,E.k+'yov');
+    return ya?espera('¡Voto enviado!',`Canta ${esc(E.quien)}`):pinta(`<p>Canta <b>${esc(E.quien)}</b>: ${esc(E.tema)}</p><h1>¿Cómo cantó?</h1><div class="n">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-x="${n}">${n}</button>`).join('')}</div><p class="s">1 es un desastre. 10 es una estrella.</p>`,E.k+'n')&&on('[data-x]',b=>dale('v',+b.dataset.x))}
+  espera(`¡Ya estás adentro, ${esc(me)}!`,'Mirá la pantalla grande. Cuando te toque, te aviso acá.');
+}
+(async()=>{
+  if(!sala||!clave){pinta('<h1>Escaneá el QR de la pantalla grande</h1>');return}
+  try{key=await crypto.subtle.importKey('raw',unb(clave),'AES-GCM',false,['encrypt','decrypt'])}catch(e){pinta('<h1>Este QR no anda. Escanealo de nuevo.</h1>');return}
+  C=(window.KARAOKI_WS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']).map(u=>{const c=mqtt.connect(u,{reconnectPeriod:3000,connectTimeout:10000,keepalive:30});c.on('connect',()=>{c.subscribe('karaoki/'+sala+'/h',()=>manda({t:'hola'}))});c.on('error',()=>{});
+    c.on('message',async(t,x)=>{try{const d=unb(x.toString()),e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12))));ult=Date.now();if(E&&e.s<E.s)return;if(!E||E.k!==e.k)mio={};if(E&&pide&&dentro()&&!(e.quieren||[]).includes(id)&&e.c[id])manda({t:'okiq',x:1});E=e;if(dentro())pidio=0;if(pend&&pend.k!==e.k)pend=null;dibuja()}catch(e){}});return c});
+  setInterval(()=>{manda({t:'hola'});if(yo&&!casa&&E&&!dentro()&&!elige&&Date.now()-pidio<7000)manda({t:'soy',n:yo});dibuja()},5000);
+  setInterval(()=>{if(pend&&E&&pend.k===E.k&&!(E.ya||[]).includes(dentro()))manda(pend)},2000);
+  const w=()=>{if(document.visibilityState==='visible'){if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});manda({t:'hola'})}};document.addEventListener('visibilitychange',w);document.addEventListener('click',w,{once:true});dibuja();
+})();
+}
+</script></body></html>
