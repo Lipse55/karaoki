@@ -125,6 +125,10 @@ body.cantando .top .tag{display:none}body.cantando .logo{font-size:clamp(34px,6v
 #qrov{position:fixed;inset:0;z-index:60;background:rgba(9,9,11,.97);display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;overflow:auto}
 .okqr{display:grid;justify-items:center}.ice .okqr .mas{height:130px;margin-bottom:-16px;position:relative;z-index:1}
 .okih.ears img{animation:sob .12s linear infinite}#finC{display:none}body.canta #finC{display:block;order:-2;width:100%}body.canta .score{display:none}
+.despertar{border:0;background:none;color:var(--ink);cursor:pointer;display:grid;justify-items:center;align-content:center;gap:14px;width:100%;min-height:calc(100vh - 170px)}.despertar .logo{font-size:clamp(60px,13vw,120px)}.despertar b{font-size:clamp(24px,6vw,36px);background:var(--red);color:#fff;border-radius:18px;padding:16px 28px;animation:bob 1.6s ease-in-out infinite}.ice .despertar .mas{height:min(38vh,300px)}
+.sala{display:grid;gap:14px;justify-items:center;width:100%}.salad{display:grid;gap:14px;justify-items:center;width:100%}.fijo{width:100%;display:grid;justify-items:center}
+@media(min-width:760px){.sala{grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}.ice .okqr .mas{height:96px}.ice h2{font-size:clamp(38px,6vw,60px)}}
+@media(max-width:759px){.ice .sala .fijo{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,#09090b 25%);z-index:3}.sala h2{display:none}}
 </style>
 <section class="ice band hide" id="ice"><div class="wrap" id="iceIn"></div></section>
 
@@ -1040,7 +1044,7 @@ si:['¡Correcto! Mirá vos, pensaba que ibas a perder.','¡Correcto! Te tenía m
 no:['¡No! Te equivocaste. ¡A cantar!','¡Incorrecto! Tu maestra acaba de apagar la tele.','¡Mal! Pero dicho con una seguridad, que casi te creo.','¡Noooo! Ni el gato hubiera dicho eso.','¡Incorrecto! Andá calentando la garganta.','¡Mal! La próxima, preguntale al pan dulce.'],
 zafo:['Te salvaste. Pero quedaste marcado.','Zafaste. Esto no sale de acá. Bueno, capaz que sí.','Muy valiente. Muy tonto, pero muy valiente.','Te salvaste. La dignidad no, pero vos sí.','Perfecto. Mañana vas a negar todo.'],
 cobarde:['¡No te animaste! ¡A cantar!','¡Cobarde! El micrófono no perdona.','¡No pasa nada! Bueno, sí: cantás.','¡Perdiste! Te faltó coraje, te sobra karaoke.'],
-qr:'¡Hola! Soy Oki. Escaneen el código con la cámara del celu, y entren al juego.',
+qr:'Escaneen el código con la cámara del celu, y pongan su nombre. Cuando estén todos, toquen empezar a jugar.',
 okv:['¡Ay, mis oídos! Mi voto es un dos.','Mi voto es un tres. Lo digo con cariño.','Mi voto es un cuatro. El perro del vecino cantó mejor.','Mi voto es un cinco. Ni frío ni calor.','Mi voto es un seis. Zafaste.','Mi voto es un siete. ¡Me hiciste mover la patita!','Mi voto es un ocho. ¡Cómo cantaste!','Mi voto es un nueve. ¡Quiero tu autógrafo!','¡Un diez! ¡Me hiciste llorar!'],
 perdio:['¡Perdiste! ¡A cantar!','¡No salió! El micrófono es tuyo.','¡Perdiste! Pero qué lindo fue verte intentarlo.'],
 sinrisa:'Nadie se rió. Ni yo, que soy de peluche. ¡A cantar!',
@@ -1072,11 +1076,14 @@ function qrEstado(){
   const e={f:'espera',oki:'',okis:Object.keys(QR.celus).filter(i=>QR.celus[i].oki),quieren:Object.keys(QR.celus).filter(i=>QR.celus[i].q),rank:[...S.players].filter(p=>p.name).sort((a,b)=>b.score-a.score).map(p=>[p.name,p.score]),c:Object.fromEntries(Object.entries(QR.celus).map(([i,c])=>[i,c.n])),s:++QR.seq};
   const n=ICE.n||0;
   if(!$('#game').classList.contains('hide')){
-    if(document.body.classList.contains('cantando')&&$('#votes'))Object.assign(e,{f:document.body.classList.contains('canta')?'canta':'voto',oki:QR.oki||'',k:'s'+QR.can,quien:singers.map(x=>x.name).join(' y '),tema:song.titulo,pueden:VS.voters.map(p=>p.name),ya:VS.votes.map(x=>x.n)});
+    if(document.body.classList.contains('cantando')&&$('#votes'))Object.assign(e,{f:document.body.classList.contains('canta')?'canta':'voto',oki:QR.oki||'',k:'s'+QR.can,quien:singers.map(x=>x.name).join(' y '),tema:song.titulo,pueden:VS.voters.map(p=>p.name),cantan:singers.map(x=>x.name),ya:VS.votes.map(x=>x.n)});
     return e}
   if($('#ice').classList.contains('hide'))return e;
   const q=ICE.q,t=ICE.ord.length&&turno()?turno().name:'';
   if(ICE.v==='tri'&&!q.fin)Object.assign(e,{f:'tri',k:'r'+n,quien:t,p:TRI[q.i][0],o:q.o});
+  /* botones que también se pueden tocar desde el celu */
+  const ctl={names:[['level','▶ Empezar a jugar']],level:Object.entries(JUEGOS).map(([k,j])=>['lv-'+k,j.e+' '+j.n]),regla:[['round','¡Entendido!']],tri:q&&q.fin?[q.fin==='no'?['loser','🎤 ¡A cantar!']:['round','Siguiente ▶']]:0,carta:q&&q.fin?[['round','Siguiente ▶']]:0,sigue:[['round','😈 Otra ronda']]}[ICE.v];
+  if(ctl)Object.assign(e,{ctl,k:'b'+ICE.v+n+(ICE.v==='names'?S.players.length:'')});
   if(ICE.v==='vr')Object.assign(e,{f:'vr',k:'r'+n,quien:t});
   if(ICE.v==='carta'&&!q.fin)Object.assign(e,{f:'carta',k:'c'+n,quien:t,p:q.t,tipo:q.k==='v'?'v':q.t.startsWith('Contá un chiste')?'j':'r',ya:Object.keys(q.votos||{})});
   if(ICE.v==='loser')Object.assign(e,{f:'loser',k:'l'+n,quien:ICE.loser.name,o:ICE.songs.slice(0,3).map(s=>[s.titulo,s.artista])});
@@ -1113,6 +1120,7 @@ function qrMsg(m){
     const j=qrJueces(),w=$('#iceIn .vcel');if(w)w.outerHTML=qrVotan();
     if(j.every(p=>p.name in ICE.q.votos)){const V=Object.values(ICE.q.votos),si=V.filter(Boolean).length,no=V.length-si,q=ICE.q;setTimeout(()=>{if(ICE.q===q)iceCarta(si>=no,`👍 ${si} &nbsp; 👎 ${no}`)},700)}
     qrPush();return}
+  if(m.t==='b'){const b=(e.ctl||[]).find(x=>x[0]===m.x);if(b){const x=$('#iceIn '+(b[0].startsWith('lv-')?`[data-lv=${b[0].slice(3)}]`:`[data-go=${b[0]}]`));if(x)x.click()}return}
   if(yo!==e.quien)return;
   if(e.f==='tri'&&m.t==='r'&&[0,1,2].includes(m.x))iceResp(m.x);
   if(e.f==='vr'&&m.t==='vr')iceVR(m.x==='v'?'v':'r');
@@ -1122,6 +1130,8 @@ function qrMsg(m){
 QR.oki='';QR.okiOk=false;QR.okiNo=[];let okiT=0;
 function okiElige(){
   clearTimeout(okiT);QR.okiOk=false;const L=Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!QR.okiNo.includes(i)&&(c.oki||VS.voters.some(p=>p.name===c.n)&&!singers.some(p=>p.name===c.n))),g=f=>L.filter(f);
+  /* jugando solo, Oki usa el mismo celu del que canta */
+  if(!L.length)L.push(...Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!QR.okiNo.includes(i)));
   const l=[g(([,c])=>c.oki),g(([,c])=>c.q),L].find(x=>x.length);QR.oki=l?rnd(l)[0]:'';qrPush();
   if(QR.oki)okiT=setTimeout(()=>{if(!QR.okiOk&&document.body.classList.contains('canta')){QR.okiNo.push(QR.oki);okiElige()}},20000);
 }
@@ -1187,14 +1197,17 @@ const bub=()=>ICE.say?`<div class="bubble">${esc(ICE.say)}</div>`:'';
 const hd=p=>`<div class="turno"><b>${esc(p.name)}</b> te toca a vos</div>`;
 function ice(v){
   clearTimeout(iceT);ICE.v=v;const el=$('#iceIn');let h='';
+  if(v==='dormido'){ICE.mood='bored';h=`<button class="despertar" data-go="despertar"><img class="mas" src="${EXP.aburrido}" alt="Oki bostezando"><span class="logo">KARA<span>OKI</span></span><b>👆 Tocá para despertar a Oki</b></button>`}
   if(v==='home'){ICE.mood='sing';ICE.say=FR.hola;
     h=`${oki()}${bub()}<h2>El que pierde, canta</h2><button class="bigbtn" data-go="names">¡Jugar!</button><button class="lnk" data-go="kara">🎤 Ir directo al karaoke</button>`}
   if(v==='names'){const P=named();
     const esc0=($('#iceN')||{}).value||'';
-    h=`${QR.on?`<h2>Escaneá y entrá al juego</h2><div class="okqr"><img class="mas" src="${EXP.festejo}" alt="Oki te muestra el QR"><div class="qrb">${qrSvg()}</div></div><p style="font-size:18px">Apuntá con la cámara del celu. No hace falta instalar nada.${Object.values(QR.celus).some(c=>c.oki&&Date.now()-c.t<20000)?'<br><b>🐰 Oki ya tiene su celu</b>':''}</p>`:`${oki(1)}<h2>¿Quiénes juegan?</h2>`}
-    <div class="who2">${P.map(p=>`<button class="nm" data-out="${p.id}" aria-label="Quitar a ${esc(p.name)}">${qrVivo(p.name)?'📱 ':''}${esc(p.name)}<i>✕</i></button>`).join('')}</div>
-    <form class="add" id="iceF"><input id="iceN" maxlength="18" autocomplete="off" value="${esc(esc0)}" placeholder="${QR.on?'¿Sin celu? Escribí su nombre':'Escribí un nombre'}" aria-label="Escribí un nombre"><button class="btn gold">➕ Sumar</button></form>
-    <button class="bigbtn" data-go="level" ${P.length<2?'disabled':''}>${P.length<2?'Faltan jugadores':`Listo, somos ${P.length}`}</button>${QR.on?'':`<p class="mut small">${QR.msg}</p>`}`}
+    const lista=`<div class="who2">${P.map(p=>`<button class="nm" data-out="${p.id}" aria-label="Quitar a ${esc(p.name)}">${qrVivo(p.name)?'📱 ':''}${esc(p.name)}<i>✕</i></button>`).join('')}</div>
+    <form class="add" id="iceF"><input id="iceN" maxlength="18" autocomplete="off" value="${esc(esc0)}" placeholder="${QR.on?'¿Sin celu? Escribí su nombre':'Escribí un nombre'}" aria-label="Escribí un nombre"><button class="btn gold">➕</button></form>
+    <div class="fijo"><button class="bigbtn" data-go="level" ${P.length?'':'disabled'}>${P.length?'▶ Empezar a jugar':'Esperando jugadores…'}</button></div>`;
+    h=QR.on?`<div class="sala"><div class="okqr"><img class="mas" src="${EXP.festejo}" alt="Oki te muestra el QR"><div class="qrb">${qrSvg()}</div></div>
+     <div class="salad"><h2>Escaneá y entrá</h2><p style="font-size:20px">${P.length?`<b>${P.length===1?'Ya hay 1 jugador':`Ya son ${P.length}`}.</b> ${P.length===1?'Esperá a los demás o arrancá solo para probar.':'¿Están todos? ¡Dale!'}`:'Apuntá con la cámara del celu. No se instala nada.'}${Object.values(QR.celus).some(c=>c.oki&&Date.now()-c.t<40000)?'<br><b>🐰 Oki ya tiene su celu</b>':''}</p>${lista}</div></div>`
+    :`${oki(1)}<h2>¿Quiénes juegan?</h2>${lista}<p class="mut small">${QR.msg}</p>`}
   if(v==='level'){ICE.mood='listen';
     h=`${oki(1)}<h2>¿A qué quieren jugar?</h2><div class="lv">${Object.entries(JUEGOS).map(([k,l])=>`<button data-lv="${k}"><em>${l.e}</em><b>${l.n}</b><span>${l.d}</span></button>`).join('')}</div><button class="lnk" data-go="names">👥 Cambiar jugadores</button>`}
   if(v==='regla'){const j=JUEGOS[S.nivel];ICE.mood='sing';
@@ -1213,7 +1226,7 @@ function ice(v){
     ${tag(3,'btn gold','🎁 Canción sorpresa')}<div class="who2"><button class="lnk" data-go="otras">🔄 Ver otras tres</button><button class="lnk" data-go="escribir">✏️ Escribir otra</button></div>`}
   if(v==='sigue'){const u=S.hist[S.hist.length-1]||{};ICE.mood='jump';
     h=`${oki()}<h2>¡Bien, ${esc(u.singers||'')}!</h2><p style="font-size:24px"><b>${u.score||0} puntos con ${esc(u.titulo||'')}</b></p><button class="bigbtn" data-go="round">😈 Otra ronda</button>${qrRank()}<div class="who2"><button class="btn gold" data-go="kara">🎩 Ir al sombrero</button><button class="btn ghost" data-go="rank">🏆 Ver ranking</button></div>`}
-  el.innerHTML=`<div class="vbar"><button data-go="rep" aria-label="Repetir lo que dijo Oki">🔊 Repetir</button><button data-go="mute" aria-pressed="${!!S.mudo}">${S.mudo?'🔇 Sin voz':'🗣️ Con voz'}</button>${QR.on&&v!=='names'?`<button data-go="qr">📱 QR · ${qrCelus().length}</button>`:''}</div>`+h;
+  el.innerHTML=(v==='dormido'?'':`<div class="vbar"><button data-go="rep" aria-label="Repetir lo que dijo Oki">🔊 Repetir</button><button data-go="mute" aria-pressed="${!!S.mudo}">${S.mudo?'🔇 Sin voz':'🗣️ Con voz'}</button>${QR.on&&v!=='names'?`<button data-go="qr">📱 QR · ${qrCelus().length}</button>`:''}</div>`)+h;
   const on=(s,f)=>el.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
   on('[data-go]',b=>iceGo(b.dataset.go));
   on('[data-lv]',b=>{S.nivel=b.dataset.lv;save();ICE.ord=shuf(named());ICE.i=-1;snd('fan');ice('regla');say(JUEGOS[S.nivel].regla)});
@@ -1231,6 +1244,7 @@ function ice(v){
 }
 const turnoSig=()=>ICE.ord[(ICE.i+1)%ICE.ord.length];
 function iceGo(g){
+  if(g==='despertar'){ice('home');return say(FR.hola)}
   if(g==='qr')return qrVer();
   if(g==='rep')return say(...vLast);
   if(g==='mute'){S.mudo=!S.mudo;save();const l=vLast;vStop();document.querySelectorAll('[data-go=mute]').forEach(b=>{b.textContent=S.mudo?'🔇 Sin voz':'🗣️ Con voz';b.setAttribute('aria-pressed',!!S.mudo)});if(!S.mudo)say(...l);return}
@@ -1269,13 +1283,13 @@ const soltar=()=>document.body.classList.remove('cantando','contema','canta');
 /* botón para arrepentirse, dentro del escenario */
 function cancelar(){stopAll();soltar();$('#stage').classList.add('hide');if(ICE.vuelve){ICE.vuelve=false;show('ice');ice('loser')}else window.scrollTo({top:0})}
 function volverDeCantar(){soltar();if(!ICE.vuelve)return false;ICE.vuelve=false;S.ronda=S.ronda||[];const c=cur();if(c&&!S.ronda.includes(c.id))S.ronda.push(c.id);S.turn=hatPick(false);save();$('#slipArea').innerHTML='';$('#stage').classList.add('hide');renderBoard();hatInfo();show('ice');ice('sigue');return true}
-const openIce=()=>{stopAll();vStop();ice('home');show('ice')};
+const openIce=()=>{stopAll();show('ice');ice('home');say(FR.hola)};
 $('#tabIce').onclick=openIce;$('#iceBtn').onclick=()=>{stopAll();show('ice');if(named().length<2)return ice('names');S.players=named();ice(QR.on?'names':'level');say(QR.on?FR.qr:FR.nivel)};
 $('#tabSetup').addEventListener('click',vStop);$('#tabGame').addEventListener('click',vStop);
 
 okSkin();renderBoard();
 let boredT=0;const boredArm=()=>{clearTimeout(boredT);boredT=setTimeout(()=>okih('bored',rnd(['Bueno… ¿alguien va a apretar el botón?','Me estoy durmiendo acá…','¿Se fueron a comer el vitel toné?'])),60000)};document.addEventListener('click',boredArm);boredArm();
-if(!S.hist.length&&S.players.every(p=>!p.score))openIce();else show('game');
+show('ice');ice('dormido');
 qrInit();
 }
 </script>

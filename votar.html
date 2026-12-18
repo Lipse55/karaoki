@@ -36,7 +36,7 @@ const soy=(n,x)=>{yo=n;ls.s('kYo',n);pidio=Date.now();manda({t:'soy',n,x});visto
 const dale=(t,x)=>{pend={t,x,k:E.k};mio[E.k]=1;manda(pend);if(navigator.vibrate)navigator.vibrate(40);visto='';dibuja()};
 const dentro=()=>E&&E.c[id];
 const rank=()=>`<div class="r">${E.rank.slice(0,10).map(([n,p],i)=>`<div class="${n===dentro()?'yo':''}"><span>${i+1}. ${esc(n)}</span><span>${p} pts</span></div>`).join('')}</div>`;
-const espera=(t,s)=>pinta(`<img src="oki-escuchando.webp" alt="Oki"><h1>${t}</h1><p class="s">${s}</p>${rank()}${E.f==='espera'?`<button id="pide" style="${pide?'background:var(--gold)':''}">${pide?'🐰 Oki viene a tu celu ✓':'🐰 Quiero a Oki en mi celu'}</button>`:''}<button class="k" id="no">No soy ${esc(dentro())}</button>`,JSON.stringify([t,s,E.rank,E.f,pide]))&&($('#pide')&&($('#pide').onclick=()=>{pide=!pide;ls.s('kQ',pide?'1':'');manda({t:'okiq',x:pide?1:0});visto='';dibuja()}),$('#no').onclick=()=>{yo='';ls.s('kYo','');elige=true;visto='';dibuja()});
+const espera=(t,s)=>pinta(`<img src="oki-escuchando.webp" alt="Oki"><h1>${t}</h1><p class="s">${s}</p>${rank()}${(E.ctl||[]).map(([x,n])=>`<button class="big" data-b="${x}">${n}</button>`).join('')}${E.f==='espera'?`<button id="pide" style="${pide?'background:var(--gold)':''}">${pide?'🐰 Oki viene a tu celu ✓':'🐰 Quiero a Oki en mi celu'}</button>`:''}<button class="k" id="no">No soy ${esc(dentro())}</button>`,JSON.stringify([t,s,E.rank,E.f,pide,E.ctl]))&&(document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{b.disabled=true;b.style.opacity=.5;setTimeout(()=>{b.disabled=false;b.style.opacity=1},2500);manda({t:'b',k:E.k,x:b.dataset.b})}),$('#pide')&&($('#pide').onclick=()=>{pide=!pide;ls.s('kQ',pide?'1':'');manda({t:'okiq',x:pide?1:0});visto='';dibuja()}),$('#no').onclick=()=>{yo='';ls.s('kYo','');elige=true;visto='';dibuja()});
 let hola=0,elige=false,casa=ls.g('kOki')==='1',enCasa=null,pide=ls.g('kQ')==='1',charla=0,saliendo=0;
 const oki=()=>E&&E.oki===id;
 /* Oki entra al celu: pide el micrófono, escucha y avisa sus gestos a la pantalla grande */
@@ -75,11 +75,11 @@ function dibuja(){
   if(E.f==='canta'){
     if(oki()&&!mio['no'+E.k]){if(ls.g('kMic')==='1'&&!aviso){if(visto==='okauto')return;visto='okauto';return entraOki()}
       return pinta(`<p style="font-size:26px"><b>¡Toc, toc!</b></p><img src="oki-escuchando.webp" alt="Oki" style="height:230px"><h1>Soy Oki. ¿Me prestás tu celu?</h1><p>Quiero escuchar a ${esc(E.quien)}. Dejame cerca del que canta.</p>${aviso?`<p><b>${esc(aviso)}</b></p>`:''}<button class="big" id="si">🎤 ¡Pasá, Oki!</button><button class="k" id="nn">Ahora no</button>`,E.k+'toc'+aviso)&&($('#si').onclick=()=>{aviso='';entraOki()},$('#nn').onclick=()=>{mio['no'+E.k]=1;aviso='';manda({t:'okino',k:E.k});visto='';dibuja()})}
-    if(!E.pueden.includes(me))return pinta(`<img src="oki-cantando.webp" alt="Oki"><h1>¡A cantar, ${esc(me)}!</h1><p style="font-size:26px"><b>${esc(E.tema)}</b></p><button class="big" id="ter">🏁 ¡Terminé!</button>`,E.k+'yo')&&($('#ter').onclick=()=>manda({t:'fin',k:E.k}));
+    if((E.cantan||[]).includes(me))return pinta(`<img src="oki-cantando.webp" alt="Oki"><h1>¡A cantar, ${esc(me)}!</h1><p style="font-size:26px"><b>${esc(E.tema)}</b></p><button class="big" id="ter">🏁 ¡Terminé!</button>`,E.k+'yo')&&($('#ter').onclick=()=>manda({t:'fin',k:E.k}));
     return espera(`Canta ${esc(E.quien)}`,'Cuando termine, votás acá')}
   if(E.f==='voto'){if(!E.pueden.includes(me))return pinta(`<img src="oki-festejo.webp" alt="Oki"><h1>¡Bien, ${esc(me)}!</h1><p style="font-size:26px"><b>Te están votando…</b></p>`,E.k+'yov');
     return ya?espera('¡Voto enviado!',`Canta ${esc(E.quien)}`):pinta(`<p>Canta <b>${esc(E.quien)}</b>: ${esc(E.tema)}</p><h1>¿Cómo cantó?</h1><div class="n">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-x="${n}">${n}</button>`).join('')}</div><p class="s">1 es un desastre. 10 es una estrella.</p>`,E.k+'n')&&on('[data-x]',b=>dale('v',+b.dataset.x))}
-  espera(`¡Ya estás adentro, ${esc(me)}!`,'Mirá la pantalla grande. Cuando te toque, te aviso acá.');
+  espera(`¡Ya estás adentro, ${esc(me)}!`,E.ctl?'Se puede tocar acá o en la pantalla grande':'Mirá la pantalla grande. Cuando te toque, te aviso acá.');
 }
 (async()=>{
   if(!sala||!clave){pinta('<h1>Escaneá el QR de la pantalla grande</h1>');return}
