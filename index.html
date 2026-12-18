@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karaoki</title>
+<title>Karaoki</title><script>window.KV="1218191815";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
 <meta name="claude:search" content="Juego de karaoke para fiestas y reuniones familiares, en negro y dorado, con Oki, una mascota que conduce con humor sarcástico. Empieza con El que pierde, canta: trivia familiar argentina y verdad o reto, con la mascota hablando en voz alta. Después hay turnos al azar, cartas de reto y dúo, pistas con letra, votos y ranking final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -1061,7 +1061,7 @@ const vTri=i=>[TRI[i][0],...opciones(i).map((o,k)=>lee(k,o))];
 /* ---------- QR: los celulares se unen, contestan y votan ---------- */
 /* Los mensajes viajan cifrados por dos servidores públicos de MQTT; la clave va solo en el QR. */
 const QR={on:false,msg:'📱 El QR para jugar desde el celu funciona en la página web de Karaoki.',c:[],sala:null,key:null,celus:{},vistos:new Set()};
-const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html#'+QR.sala.id+'.'+QR.sala.k;
+const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html?v=1218191815#'+QR.sala.id+'.'+QR.sala.k;
 const qrSvg=()=>{const q=qrcode(0,'M');q.addData(qrUrl());q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})};
 const qrVivo=n=>Object.values(QR.celus).some(c=>c.n===n&&Date.now()-c.t<40000);
 const qrCelus=()=>S.players.filter(p=>p.name&&qrVivo(p.name));
@@ -1293,6 +1293,6 @@ show('ice');ice('dormido');
 qrInit();
 }
 </script>
-<script src="voz1.js" async></script><script src="voz2.js" async></script>
+<script src="voz1.js?v=1218191815" async></script><script src="voz2.js?v=1218191815" async></script>
 </body>
 </html>

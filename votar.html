@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karaoki en tu celu</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Karaoki en tu celu</title><script>window.KV="1218191815";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#09090b">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,7 @@ input{width:100%;min-height:68px;border-radius:18px;border:3px solid var(--gold)
 .globo{position:absolute!important;bottom:auto!important;top:max(24px,env(safe-area-inset-top));background:var(--paper);color:#16130c;border-radius:24px;padding:14px;animation:gl .4s cubic-bezier(.2,1.6,.4,1)}@keyframes gl{from{transform:scale(.3)}}.sale img{animation:sale .9s .1s ease-in forwards}@keyframes sale{to{transform:translateY(120vh) rotate(20deg)}}
 @media(prefers-reduced-motion:reduce){.nt{display:none}}
 </style></head><body><main id="m"><div class="l">KARA<b>OKI</b></div><h1>Entrando…</h1></main>
-<script src="mqtt.min.js"></script><script src="oki.js"></script>
+<script src="mqtt.min.js"></script><script src="oki.js?v=1218191815"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
