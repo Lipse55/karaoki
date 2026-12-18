@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karaoki</title><script>window.KV="1218193337";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
+<title>Karaoki</title><script>window.KV="1218194549";fetch("version.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();if(/^\d{6,}$/.test(v)&&v!==KV&&!location.search.includes(v))location.replace(location.pathname+"?v="+v+location.hash)}).catch(()=>{})</script>
 <meta name="claude:search" content="Juego de karaoke para fiestas y reuniones familiares, en negro y dorado, con Oki, una mascota que conduce con humor sarcástico. Empieza con El que pierde, canta: trivia familiar argentina y verdad o reto, con la mascota hablando en voz alta. Después hay turnos al azar, cartas de reto y dúo, pistas con letra, votos y ranking final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -130,6 +130,8 @@ body.cantando .top .tag{display:none}body.cantando .logo{font-size:clamp(34px,6v
 @media(min-width:760px){.sala{grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}.ice .okqr .mas{height:96px}.ice h2{font-size:clamp(38px,6vw,60px)}}
 @media(max-width:759px){.ice .sala .fijo{position:sticky;bottom:0;padding:10px 0 14px;background:linear-gradient(transparent,#09090b 25%);z-index:3}.sala h2{display:none}}
 #okNota{position:absolute;top:12px;right:14px;z-index:3;font:400 46px/1 var(--disp);color:#a7a2ad}#okNota.si{color:#4fe08f}#okNota.casi{color:var(--gold)}#okNota.no{color:#ff6ba6}
+.ult{color:var(--gold);font-weight:800}.abc .por{font-weight:800;color:#8a1f52}
+#aire{position:fixed;left:12px;bottom:12px;z-index:55;background:#c81e3a;color:#fff;font-weight:800;font-size:20px;border-radius:999px;padding:8px 18px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 </style>
 <section class="ice band hide" id="ice"><div class="wrap" id="iceIn"></div></section>
 
@@ -319,7 +321,7 @@ const OKL={
 const Y=id=>'https://www.youtube.com/watch?v='+id;
 /* catálogo de la familia: [tema, artista, géneros, versión, [pistas karaoke, la primera es la preseleccionada], video de la versión] */
 const CAT=[
-['La gata bajo la lluvia','Rocío Dúrcal','fa balada romantico 80s','¡FA! con Candu Domínguez',[],Y('zLlPptiRCUM')],
+['La gata bajo la lluvia','Rocío Dúrcal','fa balada romantico 80s','¡FA! con Candu Domínguez',[Y('ZbAYAp4j79g'),Y('focLyAFkQi8')],Y('zLlPptiRCUM')],
 ['No podrás','Cristian Castro','fa romantico balada 90s','¡FA! con Santiago Motorizado',[Y('V0OIiw-KN3E'),Y('0ZMGT2BTy1c'),Y('oj2j2amCBi0')]],
 ['La Taleñita','Milo J y Campedrinos','fa folclore','¡FA! con Mex Urtizberea',[]],
 ['No soy de aquí, ni soy de allá','Milo J y Juan Quintero','fa folclore','¡FA! con Mex Urtizberea',[]],
@@ -328,19 +330,19 @@ const CAT=[
 ['Silencio','Emanero','fa cumbia rock nacional','¡FA! (original de Los Tipitos)',[]],
 ['El amor después del amor','Fito Páez','fa rock nacional romantico','',[]],
 ['Si llega a ser tucumana','Los Nocheros','folclore','',[]],
-['Zamba de mi esperanza','Luis Morales','folclore','',[]],
-['Luna tucumana','Atahualpa Yupanqui','folclore','',[]],
+['Zamba de mi esperanza','Luis Morales','folclore','',[Y('ik5ZsVWwjcs'),Y('znNHN7yVV5w')]],
+['Luna tucumana','Atahualpa Yupanqui','folclore','',[Y('Xm5McATRh3Y'),Y('U0FDqHAo_os')]],
 ['Mil horas','Los Abuelos de la Nada','rock nacional 80s','',[Y('eWYwdDaKXVQ'),Y('Jurpfdmjpdw')]],
 ['Costumbres argentinas','Los Abuelos de la Nada','rock nacional 80s','',[]],
 ['Wadu-Wadu','Virus','rock nacional 80s','',[]],
 ['Persiana americana','Soda Stereo','rock nacional 80s','',[Y('o-ml9A5ne5s'),Y('DCiW03wZf7A')]],
-['De música ligera','Soda Stereo','rock nacional 90s','',[]],
-['Lamento boliviano','Enanitos Verdes','rock nacional','',[]],
-['Flaca','Andrés Calamaro','rock nacional','',[]],
+['De música ligera','Soda Stereo','rock nacional 90s','',[Y('mjJ-ybMo4ZM'),Y('dKk5cNO0NU0')]],
+['Lamento boliviano','Enanitos Verdes','rock nacional','',[Y('jy8qazh_TiI'),Y('nz9wLfUfbn4')]],
+['Flaca','Andrés Calamaro','rock nacional','',[Y('Mf8K3mJPQsg'),Y('yHwMZIsKnTo')]],
 ['Demoliendo hoteles','Charly García','rock nacional 80s','',[]],
 ['Yendo a la casa de Damián','El Cuarteto de Nos','rock nacional','',[]],
 ['Ya no sé qué hacer conmigo','El Cuarteto de Nos','rock nacional','',[]],
-['Loco (tu forma de ser)','Los Auténticos Decadentes','rock nacional fiesta','',[]],
+['Loco (tu forma de ser)','Los Auténticos Decadentes','rock nacional fiesta','',[Y('VBqMw1BbFxM'),Y('B3dGITuqMrE')]],
 ['Azul','Cristian Castro','romantico balada','',[]],
 ['Lloran las rosas','Cristian Castro','romantico balada','',[]],
 ['Vivir así es morir de amor','Camilo Sesto','romantico balada 80s','',[Y('39sJPYDI1cQ'),Y('mWXnbE_uZTk')]],
@@ -350,19 +352,19 @@ const CAT=[
 ['En el muelle de San Blas','Maná','romantico rock','',[]],
 ['Clavado en un bar','Maná','rock fiesta','',[]],
 ['Hoy tengo ganas de ti','Miguel Gallardo','romantico balada 80s','',[]],
-['Olvídame y pega la vuelta','Pimpinela','romantico duo 80s','',[]],
-['Yo quisiera','Reik','romantico pop','',[]],
+['Olvídame y pega la vuelta','Pimpinela','romantico duo 80s','',[Y('cQWD8JZQPXE'),Y('BMN0O5F_0zc')]],
+['Yo quisiera','Reik','romantico pop','',[Y('3rABQ6a5qmI'),Y('fbXPXGgpVK4')]],
 ['Inolvidable','Reik','romantico pop','',[]],
 ['Me duele amarte','Reik','romantico pop','',[]],
 ['Ya me enteré','Reik','romantico pop','',[]],
-['Don','Miranda!','pop','',[]],
+['Don','Miranda!','pop','',[Y('IcWN02o4ul4')]],
 ['Tu misterioso alguien','Miranda!','pop','',[]],
-['Prisionero','Miranda!','pop','',[]],
+['Prisionero','Miranda!','pop','',[Y('ZhDNSB4WDRE')]],
 ['Miénteme','Tini y María Becerra','pop viral','',[]],
 ['Cupido','Tini','pop viral','',[]],
 ['Disciplina','Lali','pop viral','',[]],
 ['Tusa','Karol G y Nicki Minaj','pop urbano viral','',[Y('t3Vks_dpI-w')]],
-['Provenza','Karol G','pop urbano viral','',[]],
+['Provenza','Karol G','pop urbano viral','',[Y('753dfvomgf4')]],
 ['Si antes te hubiera conocido','Karol G','pop urbano viral','',[]],
 ['Toda (Remix)','Cazzu','urbano trap','',[]],
 ['Loca','Khea, Duki y Cazzu','urbano trap','',[]],
@@ -376,11 +378,12 @@ const CAT=[
 ['Desnúdate mujer','Grupo Uno','cumbia','versión cumbia de Grupo Uno',[]],
 ['Qué personaje','Mala Fama','cumbia','',[]],
 ['Bandido','Emanero, Rusherking y FMK','cumbia pop','',[]],
-['Fuiste','Gilda','cumbia','',[]],
-['No me arrepiento de este amor','Gilda','cumbia','',[]],
-['Nunca me faltes','Antonio Ríos','cumbia','',[]],
-['La mano de Dios','Rodrigo','cuarteto','',[]],
-['Feliz Navidad','José Feliciano','navidad','',[]],
+['Fuiste','Gilda','cumbia','',[Y('m4oYU2jzkNY')]],
+['No me arrepiento de este amor','Gilda','cumbia','',[Y('FvQ4v0h_lkA'),Y('1lNyMlSM7PA')]],
+['Nunca me faltes','Antonio Ríos','cumbia','',[Y('mCavHJf9m0M'),Y('LYdQzwy4clA')]],
+['La mano de Dios','Rodrigo','cuarteto','',[Y('SB2PjkmsV0w'),Y('4DLnzciIz5A')]],
+['Feliz Navidad','José Feliciano','navidad','',[Y('HTsgWtUP5lU')]],
+['Entre la tierra y el cielo','Los Nocheros','folclore romantico','',[Y('E8HFyD5cPyg'),Y('6jrZ6HjyFRs')]],
 ['Noche de paz','Villancico','navidad','',[]],
 ['Los peces en el río','Villancico','navidad','',[]]
 ].map(([t,a,g,v,yt,src])=>({titulo:t,artista:a,version:v||'',yt:yt||[],src:src||'',tags:(g+' '+a+' '+(v||'')).toLowerCase()}));
@@ -567,7 +570,7 @@ function localPick(players,mode){
   }
   if(mode==='known'&&mine.length){const s=rnd(mine);return {...s,motivo:'Esta la tenés re canchera.',alt:mine.filter(x=>x!==s).slice(0,3)}}
   let pool=CAT.filter(s=>!done.includes(norm(s.titulo)));
-  const m=pool.filter(s=>words.some(w=>s.tags.includes(w)));
+  {const c=pool.filter(s=>s.yt.length);if(c.length>3)pool=c}const m=pool.filter(s=>words.some(w=>s.tags.includes(w)));
   pool=mode==='surprise'?pool.filter(s=>!m.includes(s)):(m.length?m:pool);if(!pool.length)pool=CAT;
   const s=rnd(pool);
   return {titulo:s.titulo,artista:s.artista,version:s.version,motivo:mode==='surprise'?'Salí de la zona de confort.':'Va con lo que te gusta.',alt:pool.filter(x=>x!==s).sort(()=>Math.random()-.5).slice(0,3).map(x=>({titulo:x.titulo,artista:x.artista,version:x.version}))};
@@ -727,7 +730,7 @@ function showVideo(u){
   const box=$('#ytv');if(!box)return;const id=vidId(u);
   if(!id){box.classList.add('hide');return}
   box.classList.remove('hide');
-  if(!canEmbed()){box.innerHTML=`<div class="nope"><div><div class="q1">${esc(singers.map(x=>x.name).join(' y '))}</div><div class="q2">canta ${esc(song.titulo)}</div>🎬 La pista está en YouTube.<br>Cuando termine, volvé acá y voten.</div></div>`;return}
+  if(!canEmbed()){box.innerHTML=`<div class="nope"><div><div class="q1">${esc(singers.map(x=>x.name).join(' y '))}</div><div class="q2">canta ${esc(song.titulo)}</div>🎬 La pista está en YouTube.<br><a class="btn gold" style="font-size:24px;margin:12px 0" target="_blank" rel="noopener" href="${esc(u)}">▶ Abrir la pista</a><br>Cuando termine, volvé acá y voten.</div></div>`;return}
   box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" onload="const w=this.contentWindow;let n=0;const t=setInterval(()=>{try{w.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}if(++n>8)clearInterval(t)},700)" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Pista de karaoke"></iframe>`;
 }
 function paintYt(){
@@ -1062,11 +1065,22 @@ const vTri=i=>[TRI[i][0],...opciones(i).map((o,k)=>lee(k,o))];
 /* ---------- QR: los celulares se unen, contestan y votan ---------- */
 /* Los mensajes viajan cifrados por dos servidores públicos de MQTT; la clave va solo en el QR. */
 const QR={on:false,msg:'📱 El QR para jugar desde el celu funciona en la página web de Karaoki.',c:[],sala:null,key:null,celus:{},vistos:new Set()};
-const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html?v=1218193337#'+QR.sala.id+'.'+QR.sala.k;
+const qrUrl=()=>location.href.replace(/[^/]*([?#].*)?$/,'')+'votar.html?v=1218194549#'+QR.sala.id+'.'+QR.sala.k;
 const qrSvg=()=>{const q=qrcode(0,'M');q.addData(qrUrl());q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})};
 const qrVivo=n=>Object.values(QR.celus).some(c=>c.n===n&&Date.now()-c.t<40000);
 const qrCelus=()=>S.players.filter(p=>p.name&&qrVivo(p.name));
-const qrJueces=()=>{const c=turno();return qrCelus().filter(p=>p!==c)};
+const qrFilma=()=>Object.values(QR.celus).filter(c=>c.vivo).map(c=>c.n);
+/* el que está filmando no puede votar a la vez: no se lo espera */
+const qrJueces=()=>{const c=turno(),f=qrFilma();return qrCelus().filter(p=>p!==c&&!f.includes(p.name))};
+const qrNombres=()=>{if(ICE.v==='names'&&!$('#ice').classList.contains('hide')){const f=document.activeElement===$('#iceN');ice('names');if(f)$('#iceN').focus()}else qrPush()};
+/* cartel de "en vivo" en la pantalla grande */
+function qrAire(){const f=qrFilma();let b=$('#aire');if(!f.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='aire';document.body.appendChild(b)}b.textContent='🔴 '+f.join(' y ')+(f.length>1?' están filmando':' está filmando')}
+/* gustos que llegan del celu: reemplazan los que ese celu había mandado antes y respetan lo escrito a mano */
+function qrGustos(c,m){const p=S.players.find(x=>x.name===c.n);if(!p)return;const L=(a,n,l)=>[...new Set((Array.isArray(a)?a:[]).map(x=>String(x).replace(/[\n,]+/g,' ').replace(/\s+/g,' ').trim().slice(0,l)).filter(Boolean))].slice(0,n),g=L(m.g,9,20),s=L(m.s,8,70),ya=c.gv;
+  p.gustos=[...(p.gustos||'').split(',').map(x=>x.trim()).filter(x=>x&&!(p.cg||[]).includes(x)&&!g.includes(x)),...g].join(', ');
+  p.sabe=[...(p.sabe||'').split('\n').map(x=>x.trim()).filter(x=>x&&!(p.cs||[]).includes(x)&&!s.includes(x)),...s].join('\n');
+  p.cg=g;p.cs=s;c.gv=+m.v||1;save();const u=s[s.length-1]||g[g.length-1];if(u)QR.ult=`🎵 A ${p.name} le gusta: ${[...g.map(x=>GEN[x]||x),...s.map(x=>x.split(' - ')[0])].slice(-4).join(', ')}`;if(!ya)snd('tic');qrNombres()}
+const GEN={cumbia:'Cumbia',cuarteto:'Cuarteto',folclore:'Folclore',rock:'Rock',romantico:'Románticas',pop:'Pop',urbano:'Reggaetón',navidad:'Navidad'};
 const qrVotan=()=>{const j=qrJueces();if(!QR.on||!j.length)return '';return `<p class="vcel">📱 Voten en el celu: ${j.filter(p=>p.name in(ICE.q.votos||{})).length} de ${j.length}</p>`};
 const qrRank=()=>`<div class="rk">${[...S.players].sort((a,b)=>b.score-a.score).slice(0,5).map((p,i)=>`<div><span>${i+1}. ${esc(p.name)}</span><span>${p.score} pts</span></div>`).join('')}</div>`;
 function qrVer(){let o=$('#qrov');if(o)o.remove();o=document.createElement('div');o.id='qrov';o.innerHTML=`<h2 style="font-size:40px">📱 Escaneá y entrá</h2><div class="qrb">${qrSvg()}</div><p>${qrCelus().length} celulares conectados</p><button class="btn gold" style="font-size:22px">Cerrar</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)}
@@ -1074,7 +1088,7 @@ const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').
 async function qrSend(o){if(!QR.on)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},QR.key,new TextEncoder().encode(JSON.stringify(o)))),m=new Uint8Array(12+c.length);m.set(iv);m.set(c,12);const x=b64(m);QR.c.forEach(k=>{if(k.connected)k.publish('karaoki/'+QR.sala.id+'/h',x)})}
 /* lo que cada celular tiene que mostrar ahora */
 function qrEstado(){
-  const e={f:'espera',oki:'',okis:Object.keys(QR.celus).filter(i=>QR.celus[i].oki),quieren:Object.keys(QR.celus).filter(i=>QR.celus[i].q),rank:[...S.players].filter(p=>p.name).sort((a,b)=>b.score-a.score).map(p=>[p.name,p.score]),c:Object.fromEntries(Object.entries(QR.celus).map(([i,c])=>[i,c.n])),s:++QR.seq};
+  const e={f:'espera',oki:'',okis:Object.keys(QR.celus).filter(i=>QR.celus[i].oki),quieren:Object.keys(QR.celus).filter(i=>QR.celus[i].q),vivo:Object.keys(QR.celus).filter(i=>QR.celus[i].vivo),gus:Object.fromEntries(Object.entries(QR.celus).filter(([,c])=>c.gv).map(([i,c])=>[i,c.gv])),rank:[...S.players].filter(p=>p.name).sort((a,b)=>b.score-a.score).map(p=>[p.name,p.score]),c:Object.fromEntries(Object.entries(QR.celus).map(([i,c])=>[i,c.n])),s:++QR.seq};
   const n=ICE.n||0;
   if(!$('#game').classList.contains('hide')){
     if(document.body.classList.contains('cantando')&&$('#votes'))Object.assign(e,{f:document.body.classList.contains('canta')?'canta':'voto',oki:QR.oki||'',k:'s'+QR.can,quien:singers.map(x=>x.name).join(' y '),tema:song.titulo,pueden:VS.voters.map(p=>p.name),cantan:singers.map(x=>x.name),ya:VS.votes.map(x=>x.n)});
@@ -1087,7 +1101,7 @@ function qrEstado(){
   if(ctl)Object.assign(e,{ctl,k:'b'+ICE.v+n+(ICE.v==='names'?S.players.length:'')});
   if(ICE.v==='vr')Object.assign(e,{f:'vr',k:'r'+n,quien:t});
   if(ICE.v==='carta'&&!q.fin)Object.assign(e,{f:'carta',k:'c'+n,quien:t,p:q.t,tipo:q.k==='v'?'v':q.t.startsWith('Contá un chiste')?'j':'r',ya:Object.keys(q.votos||{})});
-  if(ICE.v==='loser')Object.assign(e,{f:'loser',k:'l'+n,quien:ICE.loser.name,o:ICE.songs.slice(0,3).map(s=>[s.titulo,s.artista])});
+  if(ICE.v==='loser')Object.assign(e,{f:'loser',k:'l'+n,quien:ICE.loser.name,o:ICE.songs.slice(0,3).map(s=>[s.titulo,s.artista,s.por||''])});
   return e;
 }
 QR.seq=Date.now();QR.fuera=new Set();QR.can=0;let qrT=0;
@@ -1100,13 +1114,16 @@ function qrMsg(m){
     let p=S.players.find(x=>norm(x.name)===norm(n));
     if(Object.entries(QR.celus).some(([i,x])=>i!==id&&p&&x.n===p.name&&now-x.t<40000)){qrPush();return}
     if(!p){if(S.players.length>=40)return;p={id:now+Math.floor(Math.random()*1000),name:n,gustos:'',sabe:'',score:0,comodin:0};S.players.push(p);if(ICE.ord.length)ICE.ord.push(p);save()}
-    const nuevo=!c||c.n!==p.name;QR.celus[id]={n:p.name,t:now};
+    const nuevo=!c||c.n!==p.name;QR.celus[id]={...(nuevo?{}:c),n:p.name,t:now};
     if(nuevo){snd('tic');if(ICE.v==='names'&&!$('#ice').classList.contains('hide')){const f=document.activeElement===$('#iceN');ice('names');if(f)$('#iceN').focus();say(vNom(p.name))}else qrPush()}
     return}
   if(m.t==='oki'){if(m.x){const nu=!c||!c.oki;QR.celus[id]={n:'',oki:1,t:now};if(nu){snd('fan');if(ICE.v==='names'&&!$('#ice').classList.contains('hide'))ice('names')}}else delete QR.celus[id];qrPush();return}
   if(!c){qrPush();return}
   c.t=now;if(!c.oki&&!S.players.some(p=>p.name===c.n)){delete QR.celus[id];qrPush();return}
-  if(m.t==='hola'){if(!QR.oki&&document.body.classList.contains('canta')&&!QR.okiNo.includes(id))okiElige();else qrPush();return}
+  if(m.t==='hola'){if(!QR.oki&&document.body.classList.contains('canta')&&!c.vivo&&!QR.okiNo.includes(id))okiElige();else qrPush();return}
+  if(m.t==='gus'){qrGustos(c,m);return}
+  if(m.t==='cat'){qrSend({cat:id,l:CAT.filter(x=>x.yt.length).map(x=>[x.titulo,x.artista,Object.keys(GEN).filter(g=>x.tags.includes(g)).join(' ')])});return}
+  if(m.t==='vivo'){const v=m.x?1:0;if(!!c.vivo!==!!v){c.vivo=v;qrAire();if(v){snd('fan');if(QR.oki===id&&document.body.classList.contains('canta')){QR.okiNo.push(id);okiElige()}}}qrPush();return}
   if(m.t==='okiq'){c.q=m.x?1:0;qrPush();return}
   const e=qrEstado(),yo=c.n;if(m.k!==e.k){qrPush();return}
   if(e.oki===id){
@@ -1140,9 +1157,9 @@ function okiNota(n,p){let b=$('#okNota');if(!b){b=document.createElement('div');
 /* en qué celu aparece Oki: el que le prestaron, el que lo pidió, o uno al azar */
 QR.oki='';QR.okiOk=false;QR.okiNo=[];let okiT=0;
 function okiElige(){
-  clearTimeout(okiT);QR.okiOk=false;const L=Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!QR.okiNo.includes(i)&&(c.oki||VS.voters.some(p=>p.name===c.n)&&!singers.some(p=>p.name===c.n))),g=f=>L.filter(f);
+  clearTimeout(okiT);QR.okiOk=false;const L=Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!c.vivo&&!QR.okiNo.includes(i)&&(c.oki||VS.voters.some(p=>p.name===c.n)&&!singers.some(p=>p.name===c.n))),g=f=>L.filter(f);
   /* jugando solo, Oki usa el mismo celu del que canta */
-  if(!L.length)L.push(...Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!QR.okiNo.includes(i)));
+  if(!L.length)L.push(...Object.entries(QR.celus).filter(([i,c])=>Date.now()-c.t<40000&&!c.vivo&&!QR.okiNo.includes(i)));
   const l=[g(([,c])=>c.oki),g(([,c])=>c.q),L].find(x=>x.length);QR.oki=l?rnd(l)[0]:'';qrPush();
   if(QR.oki)okiT=setTimeout(()=>{if(!QR.okiOk&&document.body.classList.contains('canta')){QR.okiNo.push(QR.oki);okiElige()}},20000);
 }
@@ -1213,11 +1230,11 @@ function ice(v){
     h=`${oki()}${bub()}<h2>El que pierde, canta</h2><button class="bigbtn" data-go="names">¡Jugar!</button><button class="lnk" data-go="kara">🎤 Ir directo al karaoke</button>`}
   if(v==='names'){const P=named();
     const esc0=($('#iceN')||{}).value||'';
-    const lista=`<div class="who2">${P.map(p=>`<button class="nm" data-out="${p.id}" aria-label="Quitar a ${esc(p.name)}">${qrVivo(p.name)?'📱 ':''}${esc(p.name)}<i>✕</i></button>`).join('')}</div>
+    const lista=`<div class="who2">${P.map(p=>`<button class="nm" data-out="${p.id}" aria-label="Quitar a ${esc(p.name)}">${qrVivo(p.name)?'📱 ':''}${p.gustos||p.sabe?'🎵 ':''}${esc(p.name)}<i>✕</i></button>`).join('')}</div>
     <form class="add" id="iceF"><input id="iceN" maxlength="18" autocomplete="off" value="${esc(esc0)}" placeholder="${QR.on?'¿Sin celu? Escribí su nombre':'Escribí un nombre'}" aria-label="Escribí un nombre"><button class="btn gold">➕</button></form>
     <div class="fijo"><button class="bigbtn" data-go="level" ${P.length?'':'disabled'}>${P.length?'▶ Empezar a jugar':'Esperando jugadores…'}</button></div>`;
     h=QR.on?`<div class="sala"><div class="okqr"><img class="mas" src="${EXP.festejo}" alt="Oki te muestra el QR"><div class="qrb">${qrSvg()}</div></div>
-     <div class="salad"><h2>Escaneá y entrá</h2><p style="font-size:20px">${P.length?`<b>${P.length===1?'Ya hay 1 jugador':`Ya son ${P.length}`}.</b> ${P.length===1?'Esperá a los demás o arrancá solo para probar.':'¿Están todos? ¡Dale!'}`:'Apuntá con la cámara del celu. No se instala nada.'}${Object.values(QR.celus).some(c=>c.oki&&Date.now()-c.t<40000)?'<br><b>🐰 Oki ya tiene su celu</b>':''}</p>${lista}</div></div>`
+     <div class="salad"><h2>Escaneá y entrá</h2><p style="font-size:20px">${P.length?`<b>${P.length===1?'Ya hay 1 jugador':`Ya son ${P.length}`}.</b> ${P.length===1?'Esperá a los demás o arrancá solo para probar.':'¿Están todos? ¡Dale!'}`:'Apuntá con la cámara del celu. No se instala nada.'}${Object.values(QR.celus).some(c=>c.oki&&Date.now()-c.t<40000)?'<br><b>🐰 Oki ya tiene su celu</b>':''}${QR.ult?`<br><span class="ult">${esc(QR.ult)}</span>`:''}</p>${lista}</div></div>`
     :`${oki(1)}<h2>¿Quiénes juegan?</h2>${lista}<p class="mut small">${QR.msg}</p>`}
   if(v==='level'){ICE.mood='listen';
     h=`${oki(1)}<h2>¿A qué quieren jugar?</h2><div class="lv">${Object.entries(JUEGOS).map(([k,l])=>`<button data-lv="${k}"><em>${l.e}</em><b>${l.n}</b><span>${l.d}</span></button>`).join('')}</div><button class="lnk" data-go="names">👥 Cambiar jugadores</button>`}
@@ -1233,7 +1250,7 @@ function ice(v){
   if(v==='loser'){const p=ICE.loser;ICE.mood='cry';
     /* si el video no puede ir adentro, el mismo toque abre la pista y prepara la votación */
     const tag=(i,cls,x)=>{const s=ICE.songs[i];return s.lib||canEmbed()?`<button data-s="${i}" class="${cls}">${x}</button>`:`<a data-s="${i}" class="${cls}" href="${esc(pistas(s).list[0])}" target="_blank" rel="noopener">${x}</a>`};
-    h=`${oki(1)}<h2>¡Canta ${esc(p.name)}!</h2>${ICE.res?`<p class="res">${ICE.res}</p>`:''}<p style="font-size:20px"><b>Tocá una canción y arranca</b></p><div class="abc">${ICE.songs.slice(0,3).map((s,i)=>tag(i,'',`<i>▶</i><span>${esc(s.titulo)}<small>${esc(s.artista)}</small></span>`)).join('')}</div>
+    h=`${oki(1)}<h2>¡Canta ${esc(p.name)}!</h2>${ICE.res?`<p class="res">${ICE.res}</p>`:''}<p style="font-size:20px"><b>Tocá una canción y arranca</b></p><div class="abc">${ICE.songs.slice(0,3).map((s,i)=>tag(i,'',`<i>▶</i><span>${esc(s.titulo)}<small>${esc(s.artista)}</small>${s.por?`<small class="por">${s.por}</small>`:''}</span>`)).join('')}</div>
     ${tag(3,'btn gold','🎁 Canción sorpresa')}<div class="who2"><button class="lnk" data-go="otras">🔄 Ver otras tres</button><button class="lnk" data-go="escribir">✏️ Escribir otra</button></div>`}
   if(v==='sigue'){const u=S.hist[S.hist.length-1]||{};ICE.mood='jump';
     h=`${oki()}<h2>¡Bien, ${esc(u.singers||'')}!</h2><p style="font-size:24px"><b>${u.score||0} puntos con ${esc(u.titulo||'')}</b></p><button class="bigbtn" data-go="round">😈 Otra ronda</button>${qrRank()}<div class="who2"><button class="btn gold" data-go="kara">🎩 Ir al sombrero</button><button class="btn ghost" data-go="rank">🏆 Ver ranking</button></div>`}
@@ -1284,7 +1301,11 @@ function iceResp(k){
 }
 function iceSongs(){
   const no=[...sung(),...(ICE.songs||[]).slice(0,3).map(s=>norm(s.titulo))];let P=CAT.filter(c=>c.yt.length&&!no.includes(norm(c.titulo)));if(P.length<4)P=CAT.filter(c=>c.yt.length);
-  ICE.songs=shuf(P).slice(0,4).map(withLib);
+  /* primero lo que pidió desde su celu, después su género, y el resto al azar */
+  const L=ICE.loser,mias=L?shuf(known(L)).filter(s=>s.titulo&&!no.includes(norm(s.titulo))).map(s=>({...(catFind(s.titulo)||{...s,artista:s.version,version:''}),por:'💛 La pediste vos'})):[],g=(L&&L.gustos||'').split(/[,\s]+/).map(norm).filter(w=>w.length>2),R=[];
+  const va=(A,n)=>A.forEach(s=>{if(n>0&&!R.some(x=>norm(x.titulo)===norm(s.titulo))){R.push(s);n--}});
+  va(mias,2);va(shuf(P.filter(c=>g.some(w=>c.tags.includes(w)))).map(s=>({...s,por:'🎵 De lo que te gusta'})),g.length?3-R.length:0);va(shuf(P),4-R.length);
+  ICE.songs=R.map(withLib);
 }
 function iceLose(antes,res){ICE.res=res||'';ICE.songs=null;iceSongs();ice('loser');say(antes,vNom(ICE.loser.name),rnd(FR.pena))}
 function iceToGame(){S.turn=Math.max(0,S.players.indexOf(ICE.loser));save();renderBoard();hatInfo();show('game')}
@@ -1304,6 +1325,6 @@ show('ice');ice('dormido');
 qrInit();
 }
 </script>
-<script src="voz1.js?v=1218193337" async></script><script src="voz2.js?v=1218193337" async></script>
+<script src="voz1.js?v=1218194549" async></script><script src="voz2.js?v=1218194549" async></script>
 </body>
 </html>
